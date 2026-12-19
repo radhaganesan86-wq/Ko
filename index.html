@@ -1,0 +1,2889 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyWise AI — Financial Literacy for Indian Students</title>
+    <meta
+      name="description"
+      content="Master pocket money budgeting, see how ₹500/month compounds over 5, 10, and 20 years, test your UPI safety IQ, and analyze student money dilemmas with MoneyWise AI."
+    />
+    <meta property="og:title" content="MoneyWise AI — Financial Literacy for Indian Students" />
+    <meta
+      property="og:description"
+      content="Master pocket money budgeting, compounding, UPI scam protection, and real-life student money dilemmas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0F0E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f0e;
+        --surface: #121816;
+        --surface-2: #18201d;
+        --surface-3: #1b2421;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-soft: rgba(255, 255, 255, 0.06);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --text: #f2f6f4;
+        --text-soft: #d6dfdb;
+        --muted: #94a39d;
+        --muted-2: #8c9b95;
+        --emerald: #10b981;
+        --emerald-soft: #34d399;
+        --emerald-tint: #6ee7b7;
+        --gold: #eab308;
+        --gold-soft: #f5c451;
+        --danger: #ef4444;
+        --danger-soft: #fca5a5;
+        --amber: #f59e0b;
+        --sky: #38bdf8;
+        --violet: #a78bfa;
+        --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        color-scheme: dark;
+        letter-spacing: 0.005em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3, h4, h5 {
+        margin: 0;
+        font-family: var(--font-display);
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      button, input {
+        font-family: inherit;
+      }
+
+      button {
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid rgba(16, 185, 129, 0.65);
+        outline-offset: 2px;
+      }
+
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Top Header (3-zone contract) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: 56px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(11, 15, 14, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .topbar-inner {
+        max-width: 1200px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-radius: 6px;
+        padding: 2px 0;
+      }
+
+      .brand-name {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .desktop-nav {
+        display: none;
+        height: 100%;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-tab {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 500;
+        color: #8fa099;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .nav-tab:hover {
+        color: var(--text-soft);
+      }
+
+      .nav-tab.active {
+        color: var(--text);
+      }
+
+      .nav-tab.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #34d399, #eab308);
+      }
+
+      .btn-gold {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: var(--gold);
+        color: #0e1109;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 14px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-gold:hover {
+        background: var(--gold-soft);
+      }
+
+      .btn-emerald {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 8px;
+        background: var(--emerald);
+        color: #06130e;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 16px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-emerald:hover {
+        background: var(--emerald-soft);
+      }
+
+      .btn-ghost {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--text-soft);
+        border: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 6px 13px;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .btn-tip {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        color: var(--emerald-tint);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 14px;
+        white-space: nowrap;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-tip:hover {
+        background: rgba(16, 185, 129, 0.14);
+      }
+
+      .btn-tip.applied {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: rgba(16, 185, 129, 0.45);
+      }
+
+      /* Main Container */
+      .main {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        flex: 1;
+        padding: 24px 16px 92px;
+      }
+
+      .tab-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        animation: tabEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes tabEnter {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Section Header */
+      .intro-row {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--emerald-soft);
+      }
+
+      .kicker.gold {
+        color: var(--gold-soft);
+      }
+
+      .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: var(--text);
+        margin-top: 6px;
+      }
+
+      .page-sub {
+        max-width: 620px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+      }
+
+      .card-sub {
+        background: var(--surface-2);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Grids */
+      .grid-12 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .grid-2-fixed {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .grid-4-fixed {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      /* Preset / Chip Buttons */
+      .chip-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        min-height: 36px;
+        border-radius: 8px;
+        padding: 6px 12px;
+        background: var(--surface-2);
+        border: 1px solid var(--border-soft);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .chip:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+
+      .chip.active-emerald {
+        background: rgba(16, 185, 129, 0.16);
+        border-color: rgba(16, 185, 129, 0.45);
+        color: var(--emerald-tint);
+      }
+
+      .chip.active-gold {
+        background: rgba(234, 179, 8, 0.16);
+        border-color: rgba(234, 179, 8, 0.45);
+        color: var(--gold-soft);
+      }
+
+      /* Sliders & Number Inputs */
+      .input-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .input-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .input-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .input-helper {
+        display: block;
+        font-size: 12px;
+        color: var(--muted-2);
+        margin-top: 2px;
+      }
+
+      .dot-sq {
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+
+      .rupee-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .rupee-prefix {
+        position: absolute;
+        left: 11px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--muted-2);
+        pointer-events: none;
+      }
+
+      .num-input {
+        width: 112px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        padding: 8px 10px 8px 26px;
+        text-align: right;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .num-input.emerald { color: var(--emerald-tint); }
+      .num-input.gold { color: var(--gold-soft); }
+
+      input[type="range"].mw-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.1);
+        outline: none;
+        cursor: pointer;
+      }
+
+      input[type="range"].mw-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        background: var(--emerald);
+        border: 3px solid var(--bg);
+        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.65);
+        transition: transform 150ms ease;
+      }
+
+      input[type="range"].mw-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+      }
+
+      input[type="range"].mw-slider::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        background: var(--emerald);
+        border: 3px solid var(--bg);
+        box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.65);
+      }
+
+      input[type="range"].mw-slider-gold::-webkit-slider-thumb {
+        background: var(--gold);
+        box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+      }
+      input[type="range"].mw-slider-gold::-moz-range-thumb {
+        background: var(--gold);
+        box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+      }
+
+      input[type="range"].mw-slider-slate::-webkit-slider-thumb {
+        background: #94a39d;
+        box-shadow: 0 0 0 1px rgba(148, 163, 157, 0.6);
+      }
+      input[type="range"].mw-slider-slate::-moz-range-thumb {
+        background: #94a39d;
+        box-shadow: 0 0 0 1px rgba(148, 163, 157, 0.6);
+      }
+
+      .divider-top {
+        border-top: 1px solid var(--border-soft);
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+
+      /* Alert Banners */
+      .status-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.45;
+        margin-top: 20px;
+        border: 1px solid var(--border-soft);
+        background: var(--surface-2);
+        color: #c8d3ce;
+      }
+
+      .status-banner.danger {
+        background: rgba(239, 68, 68, 0.1);
+        border-color: rgba(239, 68, 68, 0.3);
+        color: #fecaca;
+      }
+
+      .status-banner.ok {
+        background: rgba(16, 185, 129, 0.1);
+        border-color: rgba(16, 185, 129, 0.28);
+        color: #a7f3d0;
+      }
+
+      .status-banner.caution {
+        background: rgba(234, 179, 8, 0.1);
+        border-color: rgba(234, 179, 8, 0.3);
+        color: #fde68a;
+      }
+
+      /* Donut Layout */
+      .donut-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: 24px;
+        margin-top: 20px;
+      }
+
+      .donut-box {
+        position: relative;
+        width: 244px;
+        height: 244px;
+        margin: 0 auto;
+        user-select: none;
+      }
+
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 28px;
+        pointer-events: none;
+      }
+
+      .legend-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 8px;
+        border-bottom: 1px solid var(--border-soft);
+        text-align: left;
+        border-radius: 6px;
+        transition: background-color 150ms ease;
+      }
+
+      .legend-row:last-child {
+        border-bottom: 0;
+      }
+
+      .legend-row:hover,
+      .legend-row.hovered {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .legend-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .legend-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .legend-desc {
+        font-size: 12px;
+        color: var(--muted-2);
+      }
+
+      /* Benchmark Bars */
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .bar-track {
+        flex: 1;
+        height: 11px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        overflow: hidden;
+      }
+
+      /* Horizon Cards (Calculator) */
+      .horizon-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .horizon-card:hover {
+        border-color: rgba(16, 185, 129, 0.35);
+      }
+
+      .horizon-card.gold-tier {
+        background: #131c18;
+        border-color: rgba(234, 179, 8, 0.42);
+      }
+
+      .horizon-card.gold-tier:hover {
+        border-color: rgba(234, 179, 8, 0.7);
+      }
+
+      .horizon-card.selected {
+        box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.65);
+      }
+
+      .horizon-val {
+        font-family: var(--font-mono);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 10px;
+      }
+
+      table.mw-table {
+        width: 100%;
+        min-width: 420px;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      table.mw-table th {
+        text-align: left;
+        color: var(--muted-2);
+        font-weight: 500;
+        font-size: 12px;
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.mw-table td {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      table.mw-table tr.data-row {
+        cursor: pointer;
+        transition: background-color 150ms ease;
+      }
+
+      table.mw-table tr.data-row:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      table.mw-table tr.data-row.selected {
+        background: rgba(16, 185, 129, 0.1);
+      }
+
+      table.mw-table tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .num-right {
+        text-align: right;
+      }
+
+      /* Quiz */
+      .quiz-card {
+        max-width: 780px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .quiz-opt {
+        width: 100%;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: #e6ece9;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.4;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .quiz-opt:hover:not(:disabled) {
+        background: #1e2824;
+        border-color: rgba(16, 185, 129, 0.4);
+      }
+
+      .quiz-opt:disabled {
+        cursor: default;
+      }
+
+      .quiz-opt.correct {
+        background: rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.55);
+        color: #d1fae5;
+      }
+
+      .quiz-opt.wrong {
+        background: rgba(239, 68, 68, 0.12);
+        border-color: rgba(239, 68, 68, 0.48);
+        color: #fee2e2;
+      }
+
+      .quiz-opt.dim {
+        background: #151c19;
+        border-color: rgba(255, 255, 255, 0.05);
+        color: #7d8c86;
+      }
+
+      .opt-key {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #b7c4bf;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .quiz-opt.correct .opt-key {
+        background: var(--emerald);
+        color: #06130e;
+      }
+
+      .quiz-opt.wrong .opt-key {
+        background: var(--danger);
+        color: #fff;
+      }
+
+      /* Badge Medallion */
+      .badge-frame {
+        width: 196px;
+        height: 196px;
+        border-radius: 20px;
+        background: #0b0f0e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border: 1px solid var(--border);
+      }
+
+      .badge-frame.gold { border-color: rgba(234, 179, 8, 0.5); }
+      .badge-frame.emerald { border-color: rgba(16, 185, 129, 0.45); }
+
+      /* Mentor */
+      .dilemma-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        background: #161d1b;
+        border: 1px solid var(--border-soft);
+        text-align: left;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .dilemma-btn:hover {
+        background: var(--surface-3);
+        border-color: var(--border-strong);
+      }
+
+      .dilemma-btn.selected {
+        background: #18231f;
+        border-color: rgba(16, 185, 129, 0.5);
+      }
+
+      .meter-track-wrap {
+        position: relative;
+        padding: 10px 0 4px;
+        margin-top: 10px;
+      }
+
+      .meter-gradient {
+        height: 12px;
+        width: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #10b981 0%, #eab308 50%, #ef4444 100%);
+      }
+
+      .meter-pin {
+        position: absolute;
+        top: 4px;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 24px;
+        border-radius: 3px;
+        border: 2px solid #0b0f0e;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+        transition: left 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .step-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        background: #161d1b;
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+      }
+
+      .step-item {
+        display: flex;
+        gap: 14px;
+        padding: 15px 16px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .step-item:last-child {
+        border-bottom: 0;
+      }
+
+      .step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--gold-soft);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .text-input {
+        min-width: 0;
+        flex: 1;
+        border-radius: 8px;
+        background: var(--surface-2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+
+      .text-input::placeholder {
+        color: #6e7e78;
+      }
+
+      .disclaimer-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: #0e1311;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--muted-2);
+      }
+
+      /* Progress Bar */
+      .progress-track {
+        height: 6px;
+        width: 100%;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #10b981, #eab308);
+        transition: width 280ms ease;
+      }
+
+      /* Text utility colors */
+      .c-emerald { color: var(--emerald-tint); }
+      .c-gold { color: var(--gold-soft); }
+      .c-danger { color: var(--danger-soft); }
+      .c-muted { color: var(--muted); }
+      .c-soft { color: var(--text-soft); }
+
+      /* Desktop Footer */
+      .footer {
+        display: none;
+        border-top: 1px solid var(--border-soft);
+        padding: 20px 24px;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 12px;
+        color: #7e8f88;
+      }
+
+      .download-link {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--emerald-soft);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+      }
+
+      .download-link:hover {
+        color: var(--gold-soft);
+      }
+
+      /* Mobile Bottom Navigation (58px high; sticky total 114px < 15% viewport) */
+      .mobile-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        height: 58px;
+        border-top: 1px solid var(--border);
+        background: rgba(11, 15, 14, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .mobile-tab {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #84948e;
+      }
+
+      .mobile-tab.active {
+        color: var(--emerald-tint);
+      }
+
+      .mobile-tab.active svg {
+        color: var(--gold-soft);
+      }
+
+      /* Responsive breakpoints */
+      @media (min-width: 640px) {
+        .topbar-inner { padding: 0 24px; }
+        .main { padding: 28px 24px 96px; }
+        .card { padding: 24px; }
+        .page-title { font-size: 30px; }
+        .page-sub { font-size: 15px; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .donut-grid { grid-template-columns: 248px 1fr; }
+        .badge-result-grid { grid-template-columns: 220px 1fr !important; text-align: left !important; }
+        .badge-result-actions { justify-content: flex-start !important; }
+      }
+
+      @media (min-width: 768px) {
+        .desktop-nav { display: flex; }
+        .mobile-nav { display: none; }
+        .footer { display: block; }
+        .main { padding: 36px 24px 52px; }
+        .intro-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (min-width: 1024px) {
+        .grid-12 { grid-template-columns: repeat(12, 1fr); gap: 24px; }
+        .col-4 { grid-column: span 4; }
+        .col-5 { grid-column: span 5; }
+        .col-7 { grid-column: span 7; }
+        .col-8 { grid-column: span 8; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Mobile export helper strip */
+      .mobile-export-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-soft);
+      }
+
+      @media (min-width: 768px) {
+        .mobile-export-row { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky 3-Zone Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="brandHomeBtn" aria-label="MoneyWise AI Home">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#13221C" stroke="rgba(16,185,129,0.45)" />
+            <path d="M6 16L10 11.5L13 14L18 8" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14.5 8H18V11.5" stroke="#F5C451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-name">MoneyWise AI</span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Primary navigation" id="desktopNav">
+          <button type="button" class="nav-tab" data-tab="budgeter">Budgeter</button>
+          <button type="button" class="nav-tab" data-tab="calculator">Compounding</button>
+          <button type="button" class="nav-tab" data-tab="quiz">Scam Quiz</button>
+          <button type="button" class="nav-tab" data-tab="mentor">AI Money Mentor</button>
+        </nav>
+
+        <button type="button" class="btn-gold" id="headerCtaBtn">Ask Mentor</button>
+      </div>
+    </header>
+
+    <!-- Main View Mount -->
+    <main class="main">
+      <div id="appRoot"></div>
+      <div class="mobile-export-row">
+        <button type="button" class="download-link" id="downloadHtmlMobile">Save single-file index.html</button>
+      </div>
+    </main>
+
+    <!-- Desktop Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>MoneyWise AI · Built for Indian students &amp; young savers</span>
+        <div style="display:flex;align-items:center;gap:20px;">
+          <span>Educational estimates only · Data saved in your browser</span>
+          <button type="button" class="download-link" id="downloadHtmlDesktop">Download index.html</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-nav" aria-label="Mobile navigation" id="mobileNav">
+      <button type="button" class="mobile-tab" data-tab="budgeter">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+        </svg>
+        <span>Budgeter</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="calculator">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
+        <span>Calculator</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="quiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <span>Quiz</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="mentor">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+        </svg>
+        <span>Mentor</span>
+      </button>
+    </nav>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ------------------------------------------------------------------
+        // Helpers & Formatting
+        // ------------------------------------------------------------------
+        const inrFmt = new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        });
+
+        function formatINR(v) {
+          const safe = Number.isFinite(v) ? Math.round(v) : 0;
+          return inrFmt.format(safe);
+        }
+
+        function formatCompactINR(v) {
+          const abs = Math.abs(v);
+          const sign = v < 0 ? "-" : "";
+          if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(abs >= 100000000 ? 1 : 2) + " Cr";
+          if (abs >= 100000) return sign + "₹" + (abs / 100000).toFixed(abs >= 1000000 ? 1 : 2) + " L";
+          if (abs >= 1000) return sign + "₹" + (abs / 1000).toFixed(abs % 1000 === 0 ? 0 : 1) + "k";
+          return sign + "₹" + Math.round(abs);
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function safeStorageGet(key, fallback) {
+          try {
+            const val = window.localStorage.getItem(key);
+            return val === null ? fallback : val;
+          } catch (_) {
+            return fallback;
+          }
+        }
+
+        function safeStorageSet(key, val) {
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (_) {}
+        }
+
+        // ------------------------------------------------------------------
+        // Icons (inline SVG strings for zero dependencies)
+        // ------------------------------------------------------------------
+        const ICONS = {
+          wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
+          reset: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+          arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+          check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+          cross: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+          alert: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+          bulb: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+          trend: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+          target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+          shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+          compass: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5C451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+          send: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>',
+          info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+        };
+
+        // Crisp self-contained metallic SVG medallions (zero broken images offline!)
+        function badgeSvg(id, size) {
+          if (id === "master") {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldRim" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE047"/><stop offset="0.5" stop-color="#CA8A04"/><stop offset="1" stop-color="#FEF08A"/>
+                </linearGradient>
+                <linearGradient id="emCore" x1="40" y1="26" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#10B981"/><stop offset="1" stop-color="#064E3B"/>
+                </linearGradient>
+              </defs>
+              <circle cx="80" cy="80" r="68" fill="#131B18" stroke="url(#goldRim)" stroke-width="8"/>
+              <circle cx="80" cy="80" r="56" fill="none" stroke="rgba(234,179,8,0.35)" stroke-width="1.5"/>
+              <path d="M80 29L122 46V81C122 106 104 123 80 133C56 123 38 106 38 81V46L80 29Z" fill="url(#emCore)" stroke="url(#goldRim)" stroke-width="3.5"/>
+              <path d="M58 98L96 60M96 60H74M96 60V82" stroke="url(#goldRim)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M58 110H102" stroke="rgba(254,240,138,0.45)" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+          }
+          if (id === "shield") {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="emHex" x1="25" y1="18" x2="135" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34D399"/><stop offset="0.55" stop-color="#059669"/><stop offset="1" stop-color="#064E3B"/>
+                </linearGradient>
+                <linearGradient id="gTrim" x1="30" y1="20" x2="130" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FEF08A"/><stop offset="1" stop-color="#CA8A04"/>
+                </linearGradient>
+              </defs>
+              <polygon points="80,16 134,47 134,113 80,144 26,113 26,47" fill="url(#emHex)" stroke="url(#gTrim)" stroke-width="4.5"/>
+              <polygon points="80,29 122,53 122,107 80,131 38,107 38,53" fill="#0D261D" stroke="rgba(245,196,81,0.45)" stroke-width="1.5"/>
+              <path d="M58 81L73 96L104 65" stroke="url(#gTrim)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`;
+          }
+          return `<svg width="${size}" height="${size}" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="silRim" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E2E8F0"/><stop offset="0.5" stop-color="#64748B"/><stop offset="1" stop-color="#CBD5E1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="64" fill="#131A17" stroke="url(#silRim)" stroke-width="6"/>
+            <polygon points="80,26 93,67 134,80 93,93 80,134 67,93 26,80 67,67" fill="#1B3A2F" stroke="url(#silRim)" stroke-width="2.5"/>
+            <polygon points="80,46 89,71 114,80 89,89 80,114 71,89 46,80 71,71" fill="url(#silRim)"/>
+            <circle cx="80" cy="80" r="9" fill="#10B981"/>
+          </svg>`;
+        }
+
+        // ------------------------------------------------------------------
+        // Data & Math
+        // ------------------------------------------------------------------
+        const DEFAULT_BUDGET = { allowance: 5000, food: 1500, travel: 800, savings: 1500, other: 700 };
+
+        const BUDGET_PRESETS = [
+          { label: "School Teen", sub: "₹2,000/mo", values: { allowance: 2000, food: 700, travel: 400, savings: 600, other: 200 } },
+          { label: "Daily Commuter", sub: "₹5,000/mo", values: { allowance: 5000, food: 1500, travel: 800, savings: 1500, other: 700 } },
+          { label: "College Hosteller", sub: "₹8,000/mo", values: { allowance: 8000, food: 3200, travel: 900, savings: 2000, other: 1200 } },
+        ];
+
+        const QUIZ_BADGES = {
+          master: { id: "master", title: "MoneyWise Master", tierLabel: "Gold Tier · 5 / 5 Score", desc: "Spot-on judgment! You know how to block UPI scams, balance needs vs. wants, and harness compounding early." },
+          shield: { id: "shield", title: "Scam Shield Scout", tierLabel: "Emerald Tier · 3–4 / 5 Score", desc: "Solid instincts! You caught most money traps. Review the missed takeaway below to stay 100% scam-proof." },
+          learner: { id: "learner", title: "Rising Money Learner", tierLabel: "Starter Tier · 0–2 / 5 Score", desc: "Great first run! Financial literacy is a superpower — skim the takeaways below and try once more for the Gold badge." },
+        };
+
+        const QUIZ_QUESTIONS = [
+          {
+            topic: "UPI Safety",
+            q: 'You are selling old textbooks on a marketplace app. A buyer sends a UPI QR code and says: "Scan this and enter your UPI PIN to receive ₹800." What should you do?',
+            options: [
+              "Scan it and enter your PIN so the money arrives quickly",
+              "Decline immediately — you never need a UPI PIN to receive money",
+              "Try entering a ₹1 test amount first to verify the buyer",
+              "Share a screenshot of your UPI app settings with the buyer",
+            ],
+            correct: 1,
+            takeaway: "Golden Rule: Entering your UPI PIN always sends money out — never receives it.",
+            explanation: "This is the classic collect-request/QR scam. Legitimate buyers only need your UPI ID or mobile number to pay you; no PIN or QR scan is ever required to accept incoming cash.",
+          },
+          {
+            topic: "Phishing & KYC",
+            q: 'You get an urgent SMS saying: "Your UPI & bank account will be blocked in 2 hours. Update KYC at bit.ly/kyc-fix99." What is the safest move?',
+            options: [
+              "Click the link right away and verify your debit card number",
+              "Forward the SMS to your college group to ask if others got it",
+              "Ignore the link and check directly inside your official bank app or helpline",
+              "Call the random mobile number mentioned in the SMS and read your OTP",
+            ],
+            correct: 2,
+            takeaway: "Real banks never send shortened links threatening instant account blocks.",
+            explanation: 'Scammers use fear and tight deadlines ("2 hours left") to rush you into fake websites. Always open your official banking app manually and never share an OTP over a call.',
+          },
+          {
+            topic: "Budgeting",
+            q: "Following the classic 50 / 30 / 20 student budgeting rule, how should you roughly divide a ₹5,000 monthly pocket money?",
+            options: [
+              "₹2,500 on needs, ₹1,500 on wants, and ₹1,000 into savings",
+              "₹4,000 on wants, ₹1,000 on needs, and ₹0 saved until your first job",
+              "₹2,500 on subscriptions, ₹2,000 on snacks, and ₹500 on metro fare",
+              "Spend freely all month and save only whatever coins are left on Day 30",
+            ],
+            correct: 0,
+            takeaway: "Save first (20%) on Day 1 instead of saving whatever happens to be left over.",
+            explanation: "50% covers essentials (food, travel, college notes), 30% funds fun and hangouts guilt-free, and 20% (₹1,000 here) builds your savings habit automatically.",
+          },
+          {
+            topic: "Needs vs. Wants",
+            q: 'Which of these student expenses is clearly a "Need" rather than a "Want"?',
+            options: [
+              "A limited-edition sneaker drop advertised at 40% off",
+              "Upgrading from working wired earphones to flagship noise-cancelling buds",
+              "A monthly metro/bus pass required to reach your school or college",
+              "Paying extra late-night delivery fees for dessert instead of canteen food",
+            ],
+            correct: 2,
+            takeaway: "A Need keeps your daily life, health, or studies moving. Discounts do not turn a Want into a Need.",
+            explanation: "Commuting to classes is essential for your education. Flash sales and 40%-off banners trigger impulse spending on Wants — try the 24-hour pause rule before buying them.",
+          },
+          {
+            topic: "Compounding",
+            q: "Why does starting a ₹500/month saving habit at age 17 often beat waiting until age 30 to save more?",
+            options: [
+              "Banks charge younger students higher fees to withdraw money",
+              "Time lets compounding earn returns on top of your earlier returns",
+              "Saving early automatically removes all stock market ups and downs",
+              "₹500 saved as a teenager never loses value to inflation",
+            ],
+            correct: 1,
+            takeaway: "Time is your biggest unfair advantage — your money earns its own money.",
+            explanation: "With compounding, each year’s growth stacks on top of previous growth, creating a snowball curve over 10–20 years. Starting small early builds both wealth and discipline.",
+          },
+        ];
+
+        const MENTOR_SCENARIOS = [
+          {
+            id: "sneaker-emi",
+            category: "EMI & Credit",
+            shortTitle: "₹3,000 sneaker on EMI vs. saving",
+            prompt: "Should I buy a ₹3,000 sneaker on EMI or save for it?",
+            tone: "risky",
+            verdictLabel: "Risky — Save First",
+            riskScore: 74,
+            summary: "Skip the EMI for lifestyle wants. Paying ₹500–₹600/month in instalments locks up your future pocket money and often adds hidden processing fees or late charges.",
+            leftLabel: "6-Month EMI (with fees)", leftValue: "~₹3,380",
+            rightLabel: "Save ₹500/mo × 6 mo", rightValue: "₹3,000",
+            steps: [
+              { title: "Check the real total price", detail: 'Even "No-Cost EMI" often includes a ₹99–₹199 processing fee plus 18% GST on interest. Missing a single due date can trigger a ₹250–₹500 penalty.', metric: "+₹300 to ₹500 extra" },
+              { title: "Test your future cash flow", detail: "On a ₹5,000 monthly allowance, a ₹550 EMI eats 11% of your money before the month even starts—leaving less room for exams, travel, or emergencies.", metric: "11% locked / mo" },
+              { title: "Run the Need vs. Want filter", detail: "If your only school shoe is torn, that is a Need. If you already have wearable shoes and just want a fresh drop, it is a Want." },
+              { title: "Use the 6-month save challenge", detail: "Auto-move ₹500/month into a separate savings jar. In 6 months you buy it debt-free—and if you lose interest along the way, you just kept ₹3,000." },
+            ],
+            alternative: "Save ₹500/month for 6 months (or wait for an end-of-season sale) and pay in full with zero EMI stress.",
+          },
+          {
+            id: "birthday-split",
+            category: "Social Spending",
+            shortTitle: "Split a ₹1,000 birthday treat",
+            prompt: "How do I split a ₹1,000 birthday treat?",
+            tone: "safe",
+            verdictLabel: "Safe — Budget Friendly",
+            riskScore: 18,
+            summary: "Celebrating with friends is completely healthy when you set the budget upfront and pick a transparent split before ordering.",
+            leftLabel: "Solo bill on ₹5k budget", leftValue: "₹1,000 (20%)",
+            rightLabel: "4 friends split", rightValue: "₹250 each",
+            steps: [
+              { title: "Cap the treat before leaving", detail: "Decide ₹1,000 is your hard ceiling—including GST and service charges. Choose snacks, pizza combos, or campus café platters with fixed pricing.", metric: "₹1,000 hard cap" },
+              { title: "Pick the cleanest split method", detail: "Option A (Equal Split): ₹1,000 ÷ 4 = ₹250 each. Option B (Birthday Hero): Host pays ₹400 for cake/starters, 3 friends pitch ₹200 each.", metric: "₹200–₹250 / head" },
+              { title: "Settle immediately via one UPI pool", detail: "Have one person pay the restaurant counter and send plain UPI payment requests to the group right away so nobody forgets or chases awkward reminders." },
+              { title: 'Log it under "Fun & Hangouts"', detail: "Keep social treats inside your 30% Wants slice for the month instead of pulling money out of your Travel or Savings bucket." },
+            ],
+            alternative: "Plan a ₹250/person fixed-menu combo or campus hangout so everyone celebrates comfortably without blowing next week’s allowance.",
+          },
+          {
+            id: "qr-receive-money",
+            category: "UPI Safety",
+            shortTitle: 'QR code sent to "receive" money',
+            prompt: "Someone sent a QR code to receive money—is it safe?",
+            tone: "risky",
+            verdictLabel: "Scam Alert — Do Not Scan",
+            riskScore: 96,
+            summary: "Never scan a QR code or enter your UPI PIN to receive money. That is one of India’s most common UPI fraud traps.",
+            leftLabel: "Expected credit", leftValue: "+₹0 received",
+            rightLabel: "Actual risk", rightValue: "Account drained",
+            steps: [
+              { title: "Know the #1 UPI rule", detail: "Scanning a QR code and typing your 4 or 6-digit UPI PIN ALWAYS debits money from your bank account—it can never credit money in.", metric: "PIN = Pay Out" },
+              { title: "Spot the urgency script", detail: 'Scammers claim "I am in a hurry, just approve this QR to confirm your account" or send a fake screenshot showing a pending ₹5,000 payment.' },
+              { title: "Stop all interaction immediately", detail: 'Block the sender on WhatsApp and the marketplace app. Never download screen-sharing apps like AnyDesk or TeamViewer for "customer support."' },
+              { title: "Report if money was already sent", detail: "Call the National Cyber Crime Helpline at 1930 immediately and alert your bank & parents. Fast reporting inside the first 2 hours improves recovery chances.", metric: "Helpline: 1930" },
+            ],
+            alternative: "Only share your UPI ID or mobile number with trusted buyers—real payments drop straight into your bank with zero action from you.",
+          },
+          {
+            id: "telegram-double-money",
+            category: "Scam Protection",
+            shortTitle: '"Double money in 15 days" group',
+            prompt: 'A friend suggested a "double your money in 15 days" Telegram group—should I join?',
+            tone: "risky",
+            verdictLabel: "High Risk — Guaranteed Scam",
+            riskScore: 98,
+            summary: "No legitimate investment doubles money in 15 days. These Telegram task/trading schemes pay early joiners using new victims’ cash before vanishing.",
+            leftLabel: "Promised return", leftValue: "100% in 15 days",
+            rightLabel: "Realistic market avg.", rightValue: "~10–12% / year",
+            steps: [
+              { title: "Compare against real math", detail: "Fixed Deposits earn ~6–7% a year; long-term Indian index funds historically average ~10–12% a year. Anyone guaranteeing 2× in two weeks is lying.", metric: "200× unrealistic" },
+              { title: 'Recognize the "small win" bait', detail: "Scammers sometimes pay you ₹200 on your first ₹100 task to build trust—then convince you to deposit ₹5,000 or ₹10,000 before freezing withdrawals." },
+              { title: "Ignore fake profit screenshots", detail: "Admin-run chat groups are filled with bot accounts posting edited bank SMS messages and glowing testimonials." },
+              { title: "Verify SEBI registration for real investing", detail: "Real brokers and mutual funds are regulated by SEBI and never ask you to transfer investment funds to random personal UPI IDs." },
+            ],
+            alternative: "Exit the group, warn your friend gently, and stick to regulated student-safe options like bank RDs or learning index investing with parents.",
+          },
+          {
+            id: "sip-vs-savings",
+            category: "Investing Basics",
+            shortTitle: "₹500/mo Index SIP vs. savings account",
+            prompt: "Should I start a ₹500/month index SIP or keep cash in a savings account?",
+            tone: "safe",
+            verdictLabel: "Safe — Long-Term Winner",
+            riskScore: 22,
+            summary: "Keep short-term cash in a savings account for emergencies, and invest money you won’t touch for 5+ years so compounding beats inflation.",
+            leftLabel: "Savings A/c (10 yrs @ 3.5%)", leftValue: "₹71,860",
+            rightLabel: "Index SIP (10 yrs @ 12%)", rightValue: "₹1,16,170",
+            steps: [
+              { title: "Split money by timeline", detail: "Money needed inside 1–2 years (fees, phone repair, trip) belongs in a safe savings account or RD. Money for 5–20 years can grow in an index fund.", metric: "5+ yr horizon" },
+              { title: "Notice how inflation eats idle cash", detail: "If your bank gives 3.5% interest while prices rise 5–6% a year, cash sitting idle slowly loses buying power over time." },
+              { title: "Accept normal short-term ups and downs", detail: "An index SIP does not rise in a straight line—some years dip, some jump. Staying consistent monthly averages out the price automatically." },
+              { title: "Open legally with a guardian if under 18", detail: "Teens under 18 can ask a parent to start a minor/joint RD or invest on their behalf until they get their own PAN and KYC at 18." },
+            ],
+            alternative: "Build a tiny ₹2,000–₹3,000 emergency cushion in cash first, then put your extra ₹500/month into a long-term compounding goal.",
+          },
+          {
+            id: "flash-sale-headphones",
+            category: "Needs vs. Wants",
+            shortTitle: "60% off flash sale on headphones",
+            prompt: "A flash sale says 60% off headphones I don’t urgently need—should I buy now?",
+            tone: "caution",
+            verdictLabel: "Caution — Pause 24 Hours",
+            riskScore: 58,
+            summary: "A 60% discount only saves money if you were already planning to buy the item. Otherwise, you spent 40% you could have kept.",
+            leftLabel: "Sale spending impulse", leftValue: "-₹1,600 gone",
+            rightLabel: "If saved @ 12% (5 yrs)", rightValue: "+₹2,820",
+            steps: [
+              { title: 'Check the "MRP anchor" trick', detail: 'Apps often inflate the crossed-out MRP so a normal ₹1,600 pair looks like a crazy "60% off ₹4,000" steal. Check price history before trusting the tag.' },
+              { title: "Ask the 24-hour cooling question", detail: "Close the app and wait 24 hours. If you still genuinely need them tomorrow—and your budget stays balanced—then consider it.", metric: "24-hour rule" },
+              { title: "Translate price into allowance days", detail: "If your daily safe spend is ₹115, a ₹1,600 sale item equals 14 full days of spending money. Is it worth two weeks of freedom?", metric: "14 days of cash" },
+              { title: "Look at what you already own", detail: "If your current earphones still work cleanly for lectures and music, upgrading early is a marketing-driven Want, not a Need." },
+            ],
+            alternative: "Bookmark the item on a wishlist for 7 days and move half the price into your savings jar today—you keep control over impulse sales.",
+          },
+        ];
+
+        function computeFutureValue(monthly, ratePct, years, stepUpPct) {
+          const months = Math.max(0, Math.round(years * 12));
+          const r = ratePct / 100 / 12;
+          let bal = 0;
+          let inv = 0;
+          let cur = Math.max(0, monthly);
+          for (let m = 1; m <= months; m++) {
+            bal = (bal + cur) * (1 + r);
+            inv += cur;
+            if (stepUpPct > 0 && m % 12 === 0 && m < months) cur *= 1 + stepUpPct / 100;
+          }
+          return { total: Math.round(bal), invested: Math.round(inv), gained: Math.max(0, Math.round(bal - inv)) };
+        }
+
+        function computeSeries(monthly, ratePct, maxYears, stepUpPct) {
+          const arr = [{ year: 0, total: 0, invested: 0, gained: 0 }];
+          for (let y = 1; y <= maxYears; y++) {
+            const res = computeFutureValue(monthly, ratePct, y, stepUpPct);
+            arr.push({ year: y, ...res });
+          }
+          return arr;
+        }
+
+        function monthsToGoal(target, monthly, ratePct, stepUpPct) {
+          if (target <= 0 || monthly <= 0) return null;
+          const r = ratePct / 100 / 12;
+          let bal = 0;
+          let cur = monthly;
+          for (let m = 1; m <= 600; m++) {
+            bal = (bal + cur) * (1 + r);
+            if (bal >= target) return m;
+            if (stepUpPct > 0 && m % 12 === 0) cur *= 1 + stepUpPct / 100;
+          }
+          return null;
+        }
+
+        function fmtDuration(months) {
+          if (months === null) return "50+ years";
+          const y = Math.floor(months / 12);
+          const m = months % 12;
+          if (y === 0) return m + (m === 1 ? " month" : " months");
+          if (m === 0) return y + (y === 1 ? " year" : " years");
+          return y + " yr " + m + " mo";
+        }
+
+        function generateTips(b) {
+          const tips = [];
+          const alw = Math.max(b.allowance, 0);
+          if (alw === 0) {
+            return [{ id: "start", category: "Getting Started", title: "Enter your monthly pocket money first", desc: "Start with an average monthly estimate so we can map your spending ratios and saving potential.", impact: "Instant plan" }];
+          }
+          const total = b.food + b.travel + b.savings + b.other;
+          const left = alw - total;
+          const foodPct = (b.food / alw) * 100;
+          const travelPct = (b.travel / alw) * 100;
+          const savingsPct = (b.savings / alw) * 100;
+          const otherPct = (b.other / alw) * 100;
+
+          if (left < 0) {
+            tips.push({
+              id: "over",
+              category: "Priority Alert",
+              title: "Your plan exceeds your allowance by " + formatINR(Math.abs(left)),
+              desc: "Trim non-essential food delivery or hangout spend first so you never have to borrow mid-month or break your emergency savings.",
+              impact: "Trim " + formatINR(Math.abs(left)) + " to balance",
+              actionLabel: "Auto-Balance",
+              apply: function (c) {
+                let rem = Math.max(0, c.food + c.travel + c.savings + c.other - c.allowance);
+                let o = c.other, f = c.food, t = c.travel, s = c.savings;
+                const d1 = Math.min(o, rem); o -= d1; rem -= d1;
+                const d2 = Math.min(Math.max(0, f - Math.round(c.allowance * 0.15)), rem); f -= d2; rem -= d2;
+                const d3 = Math.min(t, rem); t -= d3; rem -= d3;
+                s = Math.max(0, s - rem);
+                return { allowance: c.allowance, food: f, travel: t, savings: s, other: o };
+              },
+            });
+          }
+
+          if (foodPct > 35) {
+            const cut = Math.round(b.food * 0.15);
+            const fv = computeFutureValue(cut, 12, 5, 0).total;
+            tips.push({
+              id: "food",
+              category: "Food & UPI Spends",
+              title: "Food takes " + Math.round(foodPct) + "% of your pocket money",
+              desc: "Small UPI taps on momos, iced coffee, and late-night delivery fees quietly drain budgets. Packing tiffin 3 days a week cuts real money.",
+              impact: "Save " + formatINR(cut) + "/mo · ~" + formatINR(fv) + " in 5 yrs",
+              actionLabel: "Cut Food by 15%",
+              apply: function (c) {
+                const d = Math.round(c.food * 0.15);
+                return { ...c, food: Math.max(0, c.food - d), savings: c.savings + d };
+              },
+            });
+          } else {
+            tips.push({
+              id: "food-ok",
+              category: "Food & UPI Spends",
+              title: "Food spending is well controlled",
+              desc: 'Keep a daily UPI cap or separate "snacks wallet" so surprise group hangouts never eat into your monthly savings goal.',
+              impact: "Currently " + Math.round(foodPct) + "% of allowance",
+            });
+          }
+
+          if (savingsPct < 20) {
+            const tgt = Math.round(alw * 0.2);
+            const ten = computeFutureValue(tgt, 12, 10, 0).total;
+            tips.push({
+              id: "boost-save",
+              category: "Savings Habit",
+              title: "Aim for the 20% rule (" + formatINR(tgt) + "/mo)",
+              desc: "Pay yourself first the day your allowance arrives. Even parking ₹500/month in a student RD or goal jar builds an unbreakable habit.",
+              impact: formatINR(tgt) + "/mo → ~" + formatINR(ten) + " in 10 yrs",
+              actionLabel: "Set Savings to " + formatINR(tgt),
+              apply: function (c) {
+                return { ...c, savings: Math.max(c.savings, Math.round(c.allowance * 0.2)) };
+              },
+            });
+          } else {
+            const ten = computeFutureValue(b.savings, 12, 10, 0).total;
+            tips.push({
+              id: "strong-save",
+              category: "Compounding Edge",
+              title: "Strong " + Math.round(savingsPct) + "% savings rate",
+              desc: "You are already beating the 20% student benchmark. Consider splitting savings into a short-term goal jar and a long-term compounding pot.",
+              impact: "~" + formatINR(ten) + " in 10 yrs at 12%",
+            });
+          }
+
+          if (travelPct > 22) {
+            const cut = Math.round(b.travel * 0.2);
+            tips.push({
+              id: "travel",
+              category: "Commute Optimization",
+              title: "Check student metro, bus, or carpool passes",
+              desc: "Daily solo auto/cab rides add up fast. Switching to a monthly student transit pass or splitting rides trims commute costs sharply.",
+              impact: "Potential " + formatINR(cut) + "/mo saved",
+              actionLabel: "Save 20% on Travel",
+              apply: function (c) {
+                const d = Math.round(c.travel * 0.2);
+                return { ...c, travel: Math.max(0, c.travel - d), savings: c.savings + d };
+              },
+            });
+          }
+
+          if (otherPct > 25 && tips.length < 4) {
+            const cut = Math.round(b.other * 0.25);
+            tips.push({
+              id: "other",
+              category: "Needs vs. Wants",
+              title: "Use the 24-hour rule on fun & shopping",
+              desc: "Before checking out on sale apps, sneakers, or streaming bundles, pause for 24 hours. Cancel unused auto-pay subscriptions on UPI.",
+              impact: "Trimming 25% frees " + formatINR(cut) + "/mo",
+              actionLabel: "Redirect 25% to Savings",
+              apply: function (c) {
+                const d = Math.round(c.other * 0.25);
+                return { ...c, other: Math.max(0, c.other - d), savings: c.savings + d };
+              },
+            });
+          }
+
+          if (left > 0 && tips.length < 4) {
+            const ten = computeFutureValue(b.savings + left, 12, 10, 0).total;
+            tips.push({
+              id: "leftover",
+              category: "Unallocated Buffer",
+              title: "Put your " + formatINR(left) + " leftover cash to work",
+              desc: "Unassigned pocket money usually disappears into impulse buys. Keep a tiny emergency buffer or move half directly into your monthly savings.",
+              impact: "All saved → ~" + formatINR(ten) + " in 10 yrs",
+              actionLabel: "Add " + formatINR(Math.round(left / 2)) + " to Savings",
+              apply: function (c) {
+                const l = Math.max(0, c.allowance - (c.food + c.travel + c.savings + c.other));
+                return { ...c, savings: c.savings + Math.round(l / 2) };
+              },
+            });
+          }
+
+          return tips.slice(0, 4);
+        }
+
+        function analyzeCustomDilemma(raw) {
+          const text = raw.trim();
+          const lower = text.toLowerCase();
+          const m = text.replace(/,/g, "").match(/(?:₹|rs\.?|inr)\s*(\d+)/i) || text.replace(/,/g, "").match(/\b(\d{3,6})\b/);
+          const amt = m ? Number(m[1]) : null;
+          const amtLabel = amt ? formatINR(amt) : "your amount";
+
+          if (/(qr|otp|upi pin|scam|link|kyc|blocked|collect|lottery|telegram|double money|crypto signal|loan app)/.test(lower)) {
+            return {
+              id: "custom",
+              category: "Safety Check",
+              prompt: text,
+              tone: "risky",
+              verdictLabel: "High Risk — Verify First",
+              riskScore: 92,
+              summary: "Your question mentions a common digital payment or scam trigger. Pause right away—never share an OTP, UPI PIN, or click urgent payment links.",
+              leftLabel: "If you rush & approve", leftValue: amt ? "Risk losing " + amtLabel : "High loss risk",
+              rightLabel: "If you pause & verify", rightValue: "₹0 lost",
+              steps: [
+                { title: "Freeze before tapping anything", detail: "Scammers manufacture urgency so you stop thinking. Legitimate banks, friends, and buyers never rush you to enter a PIN to receive money." },
+                { title: "Check the Golden UPI Rule", detail: "Your UPI PIN and OTP are strictly for sending money out or confirming your own transaction—never for refunds, prizes, or KYC checks." },
+                { title: "Verify through an official channel", detail: "Call the person directly on a known number, or open your bank’s official app manually instead of trusting an SMS or WhatsApp link." },
+                { title: "Report suspicious activity quickly", detail: "If you already transferred funds or shared credentials, call 1930 (India Cyber Crime Helpline) and tell a trusted adult immediately.", metric: "Helpline: 1930" },
+              ],
+              alternative: "Block unknown senders, ignore guaranteed-return claims, and double-check every payment prompt inside your official banking app.",
+            };
+          }
+
+          if (/(emi|bnpl|pay later|credit|borrow|loan|instalment|installment)/.test(lower)) {
+            const est = amt ? Math.round(amt * 1.12) : null;
+            const saveMo = amt ? Math.max(100, Math.round(amt / 6)) : 500;
+            return {
+              id: "custom",
+              category: "EMI & Debt Check",
+              prompt: text,
+              tone: "risky",
+              verdictLabel: "Risky — Prefer Saving",
+              riskScore: 72,
+              summary: "Borrowing or using EMI as a student locks up future pocket money and risks fees. Saving first almost always keeps you safer and wealthier.",
+              leftLabel: "Estimated EMI total", leftValue: est ? "~" + formatINR(est) : "Price + fees",
+              rightLabel: "6-month save plan", rightValue: formatINR(saveMo) + "/mo",
+              steps: [
+                { title: "Calculate the hidden cost", detail: "Look beyond the monthly headline number for processing fees, GST, and late payment penalties that raise the final price." },
+                { title: "Check monthly budget strain", detail: "Keep any fixed monthly commitment comfortably under 15% of your reliable pocket money—never assume future bonus cash." },
+                { title: "Separate Need from Want", detail: "Only consider instalments for true essentials (like a required study laptop) with guardian support—never for trends or gadgets." },
+                { title: "Try the save-ahead plan", detail: "Putting aside roughly " + formatINR(saveMo) + "/month lets you buy cleanly without owing anyone a rupee." },
+              ],
+              alternative: "Delay the purchase until you have saved 100% of the price in cash—debt-free purchases feel way better.",
+            };
+          }
+
+          if (/(split|party|treat|birthday|dinner|cafe|trip|friends)/.test(lower)) {
+            const per = amt ? Math.round(amt / 4) : null;
+            return {
+              id: "custom",
+              category: "Social Budget",
+              prompt: text,
+              tone: "safe",
+              verdictLabel: "Safe — Plan the Cap",
+              riskScore: 20,
+              summary: "Spending with friends is great when you decide the total cap upfront, agree on the split before ordering, and stick to your monthly Wants slice.",
+              leftLabel: "Total plan", leftValue: amt ? amtLabel : "Set a firm cap",
+              rightLabel: "Est. 4-way split", rightValue: per ? formatINR(per) + " / person" : "Divide equally",
+              steps: [
+                { title: "Set the group budget before arriving", detail: "Share a quick message in the group chat agreeing on an approximate per-person limit so nobody feels awkward at bill time." },
+                { title: "Factor in GST and service charges", detail: "Restaurant bills in India typically add 5%–18% GST and sometimes service charges—leave a small buffer under your limit." },
+                { title: "Use instant UPI settlement", detail: "One person pays the bill and sends everyone their exact share immediately on UPI while you are still together." },
+                { title: "Keep it inside your 30% Wants", detail: "Enjoy the outing guilt-free as long as it does not cut into your Food essentials, commute fare, or Day-1 savings." },
+              ],
+              alternative: "Pick fixed-price combos or shareable platters so the final bill stays predictable for every friend’s pocket money.",
+            };
+          }
+
+          if (/(sip|invest|mutual fund|index|fd|rd|compound|save|saving)/.test(lower)) {
+            return {
+              id: "custom",
+              category: "Savings & Growth",
+              prompt: text,
+              tone: "safe",
+              verdictLabel: "Safe — Smart Habit",
+              riskScore: 24,
+              summary: "Thinking about saving or investing early puts time on your side. Match safe options to short goals and long-term compounding to 5+ year goals.",
+              leftLabel: "Short-term (<2 yrs)", leftValue: "Savings A/c / RD",
+              rightLabel: "Long-term (5+ yrs)", rightValue: "Index SIP / PPF",
+              steps: [
+                { title: "Keep a small emergency cushion", detail: "Before locking money away, set aside a tiny cash buffer for surprise college fees, phone repairs, or medical needs." },
+                { title: "Choose the bucket by timeline", detail: "Cash needed soon should stay safe and liquid. Money you won’t touch for 5+ years can grow through compounding." },
+                { title: "Automate Day-1 saving", detail: "Saving a fixed slice—even ₹500/month—right when your allowance arrives beats saving whatever is left on Day 30." },
+                { title: "Involve a parent if under 18", detail: "Ask a guardian to help open a student/minor RD or explain regulated options so everything stays safe and legal." },
+              ],
+              alternative: "Test your monthly amount in the Compounding Calculator tab to see how it grows over 5, 10, and 20 years.",
+            };
+          }
+
+          return {
+            id: "custom",
+            category: "Smart Check",
+            prompt: text,
+            tone: "caution",
+            verdictLabel: "Caution — Check Budget First",
+            riskScore: 48,
+            summary: "Before saying yes to any money decision, run the 3-step student check: Need vs. Want, 24-hour pause, and whether your 20% savings goal stays intact.",
+            leftLabel: "Decision size", leftValue: amt ? amtLabel : "Check exact ₹ cost",
+            rightLabel: "Golden student rule", rightValue: "Save 20% first",
+            steps: [
+              { title: "Classify as a Need or Want", detail: "Needs keep your studies, commute, or health going. Wants add fun or comfort—still okay when budgeted inside your 30% slice." },
+              { title: "Apply the 24-hour rule", detail: "Wait a full day before paying for anything non-urgent. Most impulse urges fade once the excitement wears off." },
+              { title: "Check your monthly buffer", detail: "Open the Budgeter to verify that spending this amount will not push you into borrowing before month-end." },
+              { title: "Watch out for hidden extras", detail: "Include GST, delivery fees, subscriptions, or maintenance costs—not just the headline price tag." },
+            ],
+            alternative: "Compare two cheaper options before committing, and make sure your core monthly savings stays untouched.",
+          };
+        }
+
+        // ------------------------------------------------------------------
+        // App State (persisted to localStorage)
+        // ------------------------------------------------------------------
+        function loadBudget() {
+          try {
+            const p = JSON.parse(safeStorageGet("mw_budget_v1", "null"));
+            if (!p) return { ...DEFAULT_BUDGET };
+            return {
+              allowance: Number.isFinite(p.allowance) ? p.allowance : DEFAULT_BUDGET.allowance,
+              food: Number.isFinite(p.food) ? p.food : DEFAULT_BUDGET.food,
+              travel: Number.isFinite(p.travel) ? p.travel : DEFAULT_BUDGET.travel,
+              savings: Number.isFinite(p.savings) ? p.savings : DEFAULT_BUDGET.savings,
+              other: Number.isFinite(p.other) ? p.other : DEFAULT_BUDGET.other,
+            };
+          } catch (_) {
+            return { ...DEFAULT_BUDGET };
+          }
+        }
+
+        const savedScoreRaw = safeStorageGet("mw_best_score_v1", "");
+        const state = {
+          tab: "budgeter",
+          budget: loadBudget(),
+          hoveredSlice: null,
+          appliedTipId: null,
+          monthlySaving: Math.max(0, Number(safeStorageGet("mw_saving_v1", "500")) || 500),
+          annualRate: 12,
+          stepUp: 0,
+          goalAmount: 65000,
+          selectedYear: null,
+          quizIndex: 0,
+          quizAnswers: QUIZ_QUESTIONS.map(() => null),
+          quizFinished: false,
+          bestScore: savedScoreRaw !== "" ? Math.max(0, Math.min(5, Number(savedScoreRaw) || 0)) : null,
+          mentorId: MENTOR_SCENARIOS[0].id,
+          customScenario: null,
+          customDraft: "",
+          customError: "",
+        };
+
+        let activeTipsCache = [];
+        const root = document.getElementById("appRoot");
+
+        function persist() {
+          safeStorageSet("mw_budget_v1", JSON.stringify(state.budget));
+          safeStorageSet("mw_saving_v1", String(state.monthlySaving));
+          if (state.bestScore !== null) safeStorageSet("mw_best_score_v1", String(state.bestScore));
+        }
+
+        function setTab(nextTab) {
+          state.tab = nextTab;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateNavChrome() {
+          document.querySelectorAll("[data-tab]").forEach((btn) => {
+            const isAct = btn.getAttribute("data-tab") === state.tab;
+            btn.classList.toggle("active", isAct);
+            if (isAct) btn.setAttribute("aria-current", "page");
+            else btn.removeAttribute("aria-current");
+          });
+          const cta = document.getElementById("headerCtaBtn");
+          cta.textContent = state.tab === "mentor" ? "Take Quiz" : "Ask Mentor";
+        }
+
+        // ------------------------------------------------------------------
+        // Render: Tab 1 — Pocket Money Budgeter
+        // ------------------------------------------------------------------
+        function renderBudgeter() {
+          const b = state.budget;
+          const total = b.food + b.travel + b.savings + b.other;
+          const left = b.allowance - total;
+          const over = left < 0;
+          const safeBase = Math.max(b.allowance, total, 1);
+          const savRate = b.allowance > 0 ? Math.round((b.savings / b.allowance) * 100) : 0;
+          const needsPct = b.allowance > 0 ? Math.round(((b.food + b.travel) / b.allowance) * 100) : 0;
+          const wantsPct = b.allowance > 0 ? Math.round((b.other / b.allowance) * 100) : 0;
+          const dailySafe = b.allowance > 0 ? Math.max(0, Math.round((b.allowance - b.savings) / 30)) : 0;
+          const sliderMax = Math.max(1000, Math.ceil(Math.max(b.allowance, 2000) / 500) * 500);
+
+          const segments = [
+            { key: "food", label: "Food & Canteen", desc: "Meals, snacks & UPI drinks", amount: b.food, color: "#F59E0B" },
+            { key: "travel", label: "Travel & Commute", desc: "Metro, bus, auto & fuel", amount: b.travel, color: "#38BDF8" },
+            { key: "other", label: "Fun & Other", desc: "Hangouts, apps & shopping", amount: b.other, color: "#A78BFA" },
+            { key: "savings", label: "Savings Goal", desc: "Pay yourself first", amount: b.savings, color: "#10B981" },
+          ];
+          if (left > 0) segments.push({ key: "leftover", label: "Unallocated", desc: "Flexible monthly buffer", amount: left, color: "#3B4843" });
+
+          const size = 244, stroke = 28, r = (size - stroke) / 2, circ = 2 * Math.PI * r;
+          let off = 0;
+          const arcs = segments.filter((s) => s.amount > 0).map((s) => {
+            const len = Math.max(0, (s.amount / safeBase) * circ);
+            const st = off; off += len;
+            const dim = state.hoveredSlice && state.hoveredSlice !== s.key;
+            const sw = state.hoveredSlice === s.key ? stroke + 5 : stroke;
+            return `<circle data-slice="${s.key}" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${Math.max(0, len - 2).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-st).toFixed(2)}" style="cursor:pointer;opacity:${dim ? 0.35 : 1};transition:opacity 180ms ease,stroke-width 180ms ease;"/>`;
+          }).join("");
+
+          const focused = segments.find((s) => s.key === state.hoveredSlice && s.amount > 0);
+          const centerTitle = focused ? focused.label : over ? "Total Planned" : "Savings Rate";
+          const centerVal = focused ? formatINR(focused.amount) : over ? formatINR(total) : savRate + "%";
+          const centerSub = focused ? Math.round((focused.amount / Math.max(b.allowance, 1)) * 100) + "% of allowance" : over ? "Exceeds by " + formatINR(Math.abs(left)) : formatINR(b.savings) + " saved/mo";
+          const centerColor = focused ? "var(--text)" : over ? "var(--danger-soft)" : savRate >= 20 ? "var(--emerald-tint)" : "var(--gold-soft)";
+
+          activeTipsCache = generateTips(b);
+
+          function rowHtml(id, label, helper, val, min, max, step, dot, sliderCls, inputCls) {
+            return `<div class="input-row">
+              <div class="input-meta">
+                <label for="inp-${id}" style="min-width:0;">
+                  <span class="input-label">${dot ? `<span class="dot-sq" style="background:${dot}"></span>` : ""}${label}</span>
+                  <span class="input-helper">${helper}</span>
+                </label>
+                <div class="rupee-wrap">
+                  <span class="rupee-prefix">₹</span>
+                  <input id="inp-${id}" class="num-input ${inputCls}" type="number" inputmode="numeric" min="0" max="1000000" data-bnum="${id}" value="${val === 0 ? "" : val}" placeholder="0"/>
+                </div>
+              </div>
+              <input class="mw-slider ${sliderCls}" type="range" min="${min}" max="${max}" step="${step}" data-brange="${id}" value="${Math.min(Math.max(val, min), max)}" aria-label="${label} slider"/>
+            </div>`;
+          }
+
+          // Partial live updater keeps sliders mounted so dragging stays butter-smooth
+          function renderBudgetOutputs() {
+            const b = state.budget;
+            const total = b.food + b.travel + b.savings + b.other;
+            const left = b.allowance - total;
+            const over = left < 0;
+            const safeBase = Math.max(b.allowance, total, 1);
+            const savRate = b.allowance > 0 ? Math.round((b.savings / b.allowance) * 100) : 0;
+            const needsPct = b.allowance > 0 ? Math.round(((b.food + b.travel) / b.allowance) * 100) : 0;
+            const wantsPct = b.allowance > 0 ? Math.round((b.other / b.allowance) * 100) : 0;
+            const dailySafe = b.allowance > 0 ? Math.max(0, Math.round((b.allowance - b.savings) / 30)) : 0;
+
+            const segments = [
+              { key: "food", label: "Food & Canteen", desc: "Meals, snacks & UPI drinks", amount: b.food, color: "#F59E0B" },
+              { key: "travel", label: "Travel & Commute", desc: "Metro, bus, auto & fuel", amount: b.travel, color: "#38BDF8" },
+              { key: "other", label: "Fun & Other", desc: "Hangouts, apps & shopping", amount: b.other, color: "#A78BFA" },
+              { key: "savings", label: "Savings Goal", desc: "Pay yourself first", amount: b.savings, color: "#10B981" },
+            ];
+            if (left > 0) segments.push({ key: "leftover", label: "Unallocated", desc: "Flexible monthly buffer", amount: left, color: "#3B4843" });
+
+            const size = 244, stroke = 28, r = (size - stroke) / 2, circ = 2 * Math.PI * r;
+            let off = 0;
+            const arcs = segments.filter((s) => s.amount > 0).map((s) => {
+              const len = Math.max(0, (s.amount / safeBase) * circ);
+              const st = off; off += len;
+              const dim = state.hoveredSlice && state.hoveredSlice !== s.key;
+              const sw = state.hoveredSlice === s.key ? stroke + 5 : stroke;
+              return `<circle data-slice="${s.key}" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${sw}" stroke-dasharray="${Math.max(0, len - 2).toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-st).toFixed(2)}" style="cursor:pointer;opacity:${dim ? 0.35 : 1};transition:opacity 180ms ease,stroke-width 180ms ease;"/>`;
+            }).join("");
+
+            const focused = segments.find((s) => s.key === state.hoveredSlice && s.amount > 0);
+            const centerTitle = focused ? focused.label : over ? "Total Planned" : "Savings Rate";
+            const centerVal = focused ? formatINR(focused.amount) : over ? formatINR(total) : savRate + "%";
+            const centerSub = focused ? Math.round((focused.amount / Math.max(b.allowance, 1)) * 100) + "% of allowance" : over ? "Exceeds by " + formatINR(Math.abs(left)) : formatINR(b.savings) + " saved/mo";
+            const centerColor = focused ? "var(--text)" : over ? "var(--danger-soft)" : savRate >= 20 ? "var(--emerald-tint)" : "var(--gold-soft)";
+
+            activeTipsCache = generateTips(b);
+
+            const statusEl = document.getElementById("budgetStatusBox");
+            if (statusEl) {
+              statusEl.className = "status-banner " + (over ? "danger" : left === 0 ? "ok" : "");
+              statusEl.innerHTML = `<span style="color:${over ? "#f87171" : "#34d399"};flex-shrink:0;margin-top:1px;">${over ? ICONS.alert : ICONS.check}</span>
+                <div>${over ? `<strong>Over budget by ${formatINR(Math.abs(left))}.</strong> Allocated ${formatINR(total)} out of ${formatINR(b.allowance)}.` : left === 0 ? `<strong>Zero-based budget balanced.</strong> Every rupee of your ${formatINR(b.allowance)} has a clear job.` : `<strong>${formatINR(left)} unallocated buffer</strong> left after expenses and savings.`}</div>`;
+            }
+
+            const chartEl = document.getElementById("budgetOutputCard");
+            if (chartEl) {
+              chartEl.innerHTML = `<div>
+                  <div class="card-head">
+                    <h2 class="card-title">Visual Breakdown</h2>
+                    <span class="tabular" style="font-size:12px;color:var(--muted);">Allowance: <span class="mono c-gold">${formatINR(b.allowance)}</span> · Safe daily: <span class="mono" style="color:var(--text);">${formatINR(dailySafe)}/day</span></span>
+                  </div>
+                  <div class="donut-grid">
+                    <div class="donut-box">
+                      <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);" role="img" aria-label="Pocket money donut chart">
+                        <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}"/>
+                        ${arcs}
+                      </svg>
+                      <div class="donut-center">
+                        <span style="font-size:11px;color:var(--muted);">${centerTitle}</span>
+                        <span class="mono" style="font-size:24px;font-weight:700;color:${centerColor};margin-top:4px;">${centerVal}</span>
+                        <span class="tabular" style="font-size:12px;color:var(--muted);margin-top:2px;">${centerSub}</span>
+                      </div>
+                    </div>
+                    <div>
+                      ${segments.map((s) => {
+                        const pct = b.allowance > 0 ? Math.round((s.amount / b.allowance) * 100) : 0;
+                        return `<button type="button" class="legend-row ${state.hoveredSlice === s.key ? "hovered" : ""}" data-legend="${s.key}">
+                          <div class="legend-left">
+                            <span class="dot-sq" style="background:${s.color}"></span>
+                            <div><p class="legend-name">${s.label}</p><p class="legend-desc">${s.desc}</p></div>
+                          </div>
+                          <div class="num-right" style="flex-shrink:0;">
+                            <p class="mono" style="font-size:14px;font-weight:600;color:var(--text);">${formatINR(s.amount)}</p>
+                            <p class="mono" style="font-size:12px;color:var(--muted);">${pct}%</p>
+                          </div>
+                        </button>`;
+                      }).join("")}
+                    </div>
+                  </div>
+                </div>
+                <div class="divider-top" style="margin-top:0;">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;">
+                    <span style="font-weight:600;color:var(--text-soft);">Your Split vs. 50 / 30 / 20 Rule</span>
+                    <span class="c-muted">Target: 50% Needs · 30% Wants · 20% Savings</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="c-muted" style="width:42px;font-size:12px;">You</span>
+                    <div class="bar-track">
+                      <div style="width:${Math.min(100, needsPct)}%;background:#38BDF8;height:100%;"></div>
+                      <div style="width:${Math.min(Math.max(0, 100 - needsPct), wantsPct)}%;background:#A78BFA;height:100%;"></div>
+                      <div style="width:${Math.min(Math.max(0, 100 - needsPct - wantsPct), savRate)}%;background:#10B981;height:100%;"></div>
+                    </div>
+                    <span class="mono" style="width:74px;text-align:right;font-size:12px;color:var(--text-soft);">${needsPct}/${wantsPct}/${savRate}</span>
+                  </div>
+                  <div class="bar-row">
+                    <span class="c-muted" style="width:42px;font-size:12px;">Goal</span>
+                    <div class="bar-track" style="height:9px;opacity:.75;">
+                      <div style="width:50%;background:#38BDF8;height:100%;"></div>
+                      <div style="width:30%;background:#A78BFA;height:100%;"></div>
+                      <div style="width:20%;background:#10B981;height:100%;"></div>
+                    </div>
+                    <span class="mono c-muted" style="width:74px;text-align:right;font-size:12px;">50/30/20</span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;">
+                    <p style="font-size:12px;color:var(--muted);">See how saving <span class="mono c-emerald">${formatINR(Math.max(500, b.savings))}/mo</span> grows over 5, 10 &amp; 20 years.</p>
+                    <button type="button" class="btn-emerald" id="projectGrowthBtn">Project Growth ${ICONS.arrow}</button>
+                  </div>
+                </div>`;
+
+              chartEl.querySelectorAll("[data-slice], [data-legend]").forEach((el) => {
+                const key = el.dataset.slice || el.dataset.legend;
+                el.addEventListener("click", () => {
+                  state.hoveredSlice = state.hoveredSlice === key ? null : key;
+                  renderBudgetOutputs();
+                });
+              });
+              document.getElementById("projectGrowthBtn").addEventListener("click", () => {
+                state.monthlySaving = Math.max(100, state.budget.savings || 500);
+                persist(); setTab("calculator");
+              });
+            }
+
+            const tipsEl = document.getElementById("budgetTipsGrid");
+            if (tipsEl) {
+              tipsEl.innerHTML = activeTipsCache.map((t) => {
+                const applied = state.appliedTipId === t.id;
+                return `<article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:20px;">
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+                      <span class="c-gold" style="font-weight:600;">${t.category}</span>
+                      <span class="mono c-muted">${t.impact}</span>
+                    </div>
+                    <h3 style="font-size:15px;font-weight:600;color:var(--text);line-height:1.35;">${t.title}</h3>
+                    <p style="font-size:13.5px;line-height:1.55;color:#9fb0a9;">${t.desc}</p>
+                  </div>
+                  ${t.actionLabel ? `<div><button type="button" class="btn-tip ${applied ? "applied" : ""}" data-applytip="${t.id}">${applied ? `${ICONS.check} Applied` : `${t.actionLabel} ${ICONS.arrow}`}</button></div>` : ""}
+                </article>`;
+              }).join("");
+
+              tipsEl.querySelectorAll("[data-applytip]").forEach((el) => {
+                el.addEventListener("click", () => {
+                  const tip = activeTipsCache.find((t) => t.id === el.dataset.applytip);
+                  if (tip && tip.apply) {
+                    state.budget = tip.apply(state.budget);
+                    state.appliedTipId = tip.id;
+                    persist(); render();
+                    setTimeout(() => { if (state.appliedTipId === tip.id) { state.appliedTipId = null; if (state.tab === "budgeter") renderBudgetOutputs(); } }, 1500);
+                  }
+                });
+              });
+            }
+          }
+
+          root.innerHTML = `<div class="tab-panel">
+            <div class="intro-row">
+              <div>
+                <p class="kicker">Pocket Money Budgeter · Monthly Planner</p>
+                <h1 class="page-title">Map every rupee before it disappears</h1>
+                <p class="page-sub">Adjust your monthly allowance and expenses below to see your live breakdown, 50/30/20 split, and tailored student saving tips.</p>
+              </div>
+              <div class="chip-group">
+                ${BUDGET_PRESETS.map((p, i) => {
+                  const act = b.allowance === p.values.allowance && b.food === p.values.food && b.travel === p.values.travel;
+                  return `<button type="button" class="chip ${act ? "active-emerald" : ""}" data-bpreset="${i}"><strong>${p.label}</strong> <span class="mono" style="opacity:.8;margin-left:4px;">${p.sub}</span></button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="grid-12">
+              <section class="card col-5" aria-label="Monthly budget inputs">
+                <div class="card-head">
+                  <h2 class="card-title">${ICONS.wallet}<span>Your Monthly Numbers</span></h2>
+                  <button type="button" class="btn-ghost" id="resetBudgetBtn" style="min-height:32px;padding:4px 10px;">${ICONS.reset}Reset</button>
+                </div>
+                <div style="margin-top:18px;">
+                  ${rowHtml("allowance", "Monthly Allowance", "Pocket money, stipend, or tutoring income", b.allowance, 500, 25000, 100, "", "mw-slider-gold", "gold")}
+                </div>
+                <div class="divider-top" style="display:flex;flex-direction:column;gap:18px;">
+                  ${rowHtml("food", "Food & Canteen", "Snacks, tiffin, coffee & delivery apps", b.food, 0, sliderMax, 50, "#F59E0B", "mw-slider-slate", "")}
+                  ${rowHtml("travel", "Travel & Commute", "Metro card, bus pass, auto & petrol", b.travel, 0, sliderMax, 50, "#38BDF8", "mw-slider-slate", "")}
+                  ${rowHtml("savings", "Savings Goal", "Set aside on Day 1 for future goals", b.savings, 0, sliderMax, 50, "#10B981", "", "emerald")}
+                  ${rowHtml("other", "Fun, Recharge & Other", "Mobile plan, OTT, outings & shopping", b.other, 0, sliderMax, 50, "#A78BFA", "mw-slider-slate", "")}
+                </div>
+                <div id="budgetStatusBox" class="status-banner"></div>
+              </section>
+
+              <section id="budgetOutputCard" class="card col-7" aria-label="Visual budget breakdown" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px;"></section>
+            </div>
+
+            <section aria-label="Smart saving tips" style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <h2 class="card-title" style="font-size:18px;">${ICONS.bulb}<span>Smart Saving Tips</span></h2>
+                <span style="font-size:12px;color:var(--muted);">Updated live from your budget</span>
+              </div>
+              <div id="budgetTipsGrid" class="grid-2"></div>
+            </section>
+          </div>`;
+
+          renderBudgetOutputs();
+
+          // Bind Budgeter input events (preserving focus & smooth drag)
+          root.querySelectorAll("[data-bpreset]").forEach((el) => {
+            el.addEventListener("click", () => {
+              state.budget = { ...BUDGET_PRESETS[Number(el.dataset.bpreset)].values };
+              persist(); render();
+            });
+          });
+          document.getElementById("resetBudgetBtn").addEventListener("click", () => {
+            state.budget = { ...DEFAULT_BUDGET };
+            persist(); render();
+          });
+          root.querySelectorAll("[data-brange]").forEach((el) => {
+            el.addEventListener("input", () => {
+              const key = el.dataset.brange;
+              const num = Math.max(0, Math.round(Number(el.value) || 0));
+              state.budget[key] = num;
+              const numInput = document.getElementById("inp-" + key);
+              if (numInput) numInput.value = num === 0 ? "" : String(num);
+              if (key === "allowance") {
+                const nextMax = Math.max(1000, Math.ceil(Math.max(num, 2000) / 500) * 500);
+                ["food", "travel", "savings", "other"].forEach((k) => {
+                  const s = root.querySelector(`[data-brange="${k}"]`);
+                  if (s) s.max = String(nextMax);
+                });
+              }
+              persist();
+              renderBudgetOutputs();
+            });
+          });
+          root.querySelectorAll("[data-bnum]").forEach((el) => {
+            el.addEventListener("input", () => {
+              const key = el.dataset.bnum;
+              const num = Math.max(0, Math.round(Number(el.value) || 0));
+              state.budget[key] = num;
+              const rng = root.querySelector(`[data-brange="${key}"]`);
+              if (rng) rng.value = String(Math.min(Math.max(num, Number(rng.min)), Number(rng.max)));
+              persist();
+              renderBudgetOutputs();
+            });
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // Render: Tab 2 — Goal & Compounding Calculator
+        // ------------------------------------------------------------------
+        function renderCalculator() {
+          const m = state.monthlySaving;
+          const r = state.annualRate;
+          const su = state.stepUp;
+
+          function renderCalcOutputs() {
+            const cm = state.monthlySaving;
+            const cr = state.annualRate;
+            const csu = state.stepUp;
+            const series = computeSeries(cm, cr, 20, csu);
+            const horizons = [5, 10, 20].map((yr) => {
+              const st = computeFutureValue(cm, cr, yr, csu);
+              const mult = st.invested > 0 ? st.total / st.invested : 0;
+              const invPct = st.total > 0 ? Math.round((st.invested / st.total) * 100) : 100;
+              return { yr, ...st, mult, invPct };
+            });
+
+            const W = 720, H = 300, PL = 64, PR = 20, PT = 22, PB = 38;
+            const PW = W - PL - PR, PH = H - PT - PB;
+            const maxY = Math.ceil(Math.max(...series.map((p) => p.total), 10000) / 10000) * 10000 * 1.06;
+            const xY = (y) => PL + (y / 20) * PW;
+            const yV = (v) => PT + PH - (v / Math.max(maxY, 1)) * PH;
+
+            const valPath = series.map((p, i) => (i === 0 ? "M " : "L ") + xY(p.year).toFixed(1) + " " + yV(p.total).toFixed(1)).join(" ");
+            const areaPath = valPath + " L " + xY(20).toFixed(1) + " " + (PT + PH).toFixed(1) + " L " + xY(0).toFixed(1) + " " + (PT + PH).toFixed(1) + " Z";
+            const invPath = series.map((p, i) => (i === 0 ? "M " : "L ") + xY(p.year).toFixed(1) + " " + yV(p.invested).toFixed(1)).join(" ");
+            const pt = state.selectedYear !== null ? series[state.selectedYear] : series[20];
+            const dailyCost = Math.max(1, Math.round(cm / 30));
+
+            const titleEl = document.getElementById("calcHeadline");
+            if (titleEl) titleEl.textContent = "Watch " + formatINR(cm) + "/month snowball over time";
+            const subEl = document.getElementById("calcDailyCost");
+            if (subEl) subEl.textContent = formatINR(dailyCost) + "/day";
+            const rateLbl = document.getElementById("calcRateValue");
+            if (rateLbl) rateLbl.textContent = cr.toFixed(1) + "%";
+            const stepLbl = document.getElementById("calcStepValue");
+            if (stepLbl) stepLbl.textContent = "+" + csu + "% / yr";
+
+            const hGrid = document.getElementById("calcHorizons");
+            if (hGrid) {
+              hGrid.innerHTML = horizons.map((h) => {
+                const is20 = h.yr === 20;
+                return `<button type="button" class="horizon-card ${is20 ? "gold-tier" : ""} ${state.selectedYear === h.yr ? "selected" : ""}" data-yrpick="${h.yr}">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                    <span style="font-size:12px;font-weight:600;color:${is20 ? "var(--gold-soft)" : "var(--emerald-soft)"};">After ${h.yr} Years</span>
+                    <span class="mono c-muted" style="font-size:12px;">${h.mult.toFixed(1)}× money</span>
+                  </div>
+                  <div>
+                    <p class="horizon-val" style="color:${is20 ? "var(--gold-soft)" : "var(--text)"};">${formatINR(h.total)}</p>
+                    <p class="tabular c-muted" style="font-size:12px;margin-top:4px;">Saved <span class="mono c-soft">${formatINR(h.invested)}</span> · Growth <span class="mono c-emerald">+${formatINR(h.gained)}</span></p>
+                  </div>
+                  <div>
+                    <div class="bar-track" style="height:8px;">
+                      <div style="width:${h.invPct}%;background:#4A5A54;height:100%;"></div>
+                      <div style="width:${Math.max(0, 100 - h.invPct)}%;background:${is20 ? "#EAB308" : "#10B981"};height:100%;"></div>
+                    </div>
+                    <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted-2);margin-top:6px;">
+                      <span>${h.invPct}% Principal</span><span>${Math.max(0, 100 - h.invPct)}% Interest</span>
+                    </div>
+                  </div>
+                </button>`;
+              }).join("");
+              hGrid.querySelectorAll("[data-yrpick]").forEach((el) => {
+                el.addEventListener("click", () => { state.selectedYear = Number(el.dataset.yrpick); renderCalcOutputs(); });
+              });
+            }
+
+            const yGrid = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+              const val = maxY * f;
+              const yy = yV(val).toFixed(1);
+              return `<line x1="${PL}" y1="${yy}" x2="${W - PR}" y2="${yy}" stroke="rgba(255,255,255,0.06)"/><text x="${PL - 10}" y="${Number(yy) + 4}" text-anchor="end" fill="#8C9B95" font-size="11" font-family="JetBrains Mono, monospace">${formatCompactINR(val)}</text>`;
+            }).join("");
+
+            const xLabels = [0, 5, 10, 15, 20].map((yr) => {
+              const xx = xY(yr).toFixed(1);
+              const key = yr === 5 || yr === 10 || yr === 20;
+              return `${key ? `<line x1="${xx}" y1="${PT}" x2="${xx}" y2="${PT + PH}" stroke="rgba(234,179,8,0.18)" stroke-dasharray="4 4"/>` : ""}<text x="${xx}" y="${H - 12}" text-anchor="middle" fill="${key ? "#D6DFDB" : "#8C9B95"}" font-size="11" font-weight="${key ? 600 : 400}" font-family="JetBrains Mono, monospace">${yr === 0 ? "Now" : "Yr " + yr}</text>`;
+            }).join("");
+
+            const hitZones = series.map((p) => {
+              const bw = PW / 20;
+              return `<rect data-yrhit="${p.year}" x="${(xY(p.year) - bw / 2).toFixed(1)}" y="${PT}" width="${bw.toFixed(1)}" height="${PH}" fill="transparent" style="cursor:pointer;"/>`;
+            }).join("");
+
+            const chartCard = document.getElementById("calcChartCard");
+            if (chartCard) {
+              chartCard.innerHTML = `<div class="card-head">
+                  <div>
+                    <h2 class="card-title">${ICONS.trend}<span>Compounding vs. Cash Piggy Bank</span></h2>
+                    <p style="font-size:12px;color:var(--muted);margin-top:3px;">Tap any year on the curve or cards to inspect principal vs. growth.</p>
+                  </div>
+                  <div style="display:flex;gap:16px;font-size:12px;color:var(--muted);">
+                    <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot-sq" style="background:#EAB308;"></span>Total Value</span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:12px;height:2px;background:#7D9088;display:inline-block;"></span>Cash Saved</span>
+                  </div>
+                </div>
+                <div class="card-sub" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px;">
+                  <div>
+                    <span style="font-size:12px;color:var(--muted);">Year ${pt.year} Snapshot</span>
+                    <p class="mono c-gold" style="font-size:22px;font-weight:700;margin-top:2px;">${formatINR(pt.total)}</p>
+                  </div>
+                  <div style="display:flex;gap:24px;text-align:right;">
+                    <div><span style="display:block;font-size:11px;color:var(--muted-2);">Money Put In</span><span class="mono c-soft" style="font-size:14px;font-weight:600;">${formatINR(pt.invested)}</span></div>
+                    <div><span style="display:block;font-size:11px;color:var(--muted-2);">Free Growth</span><span class="mono c-emerald" style="font-size:14px;font-weight:600;">+${formatINR(pt.gained)}</span></div>
+                  </div>
+                </div>
+                <div style="overflow-x:auto;">
+                  <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:320px;display:block;user-select:none;" role="img" aria-label="20-year compounding growth chart">
+                    <defs>
+                      <linearGradient id="mwGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#EAB308" stop-opacity="0.28"/>
+                        <stop offset="70%" stop-color="#10B981" stop-opacity="0.08"/>
+                        <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    ${yGrid}
+                    ${xLabels}
+                    <path d="${areaPath}" fill="url(#mwGoldGrad)"/>
+                    <path d="${invPath}" fill="none" stroke="#7D9088" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="${valPath}" fill="none" stroke="#F5C451" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="${xY(pt.year).toFixed(1)}" y1="${PT}" x2="${xY(pt.year).toFixed(1)}" y2="${PT + PH}" stroke="rgba(16,185,129,0.5)" stroke-width="1.2"/>
+                    <circle cx="${xY(pt.year).toFixed(1)}" cy="${yV(pt.invested).toFixed(1)}" r="4" fill="#7D9088" stroke="#0B0F0E" stroke-width="2"/>
+                    <circle cx="${xY(pt.year).toFixed(1)}" cy="${yV(pt.total).toFixed(1)}" r="6" fill="#F5C451" stroke="#0B0F0E" stroke-width="2.5"/>
+                    ${hitZones}
+                  </svg>
+                </div>`;
+              chartCard.querySelectorAll("[data-yrhit]").forEach((el) => {
+                el.addEventListener("click", () => { state.selectedYear = Number(el.dataset.yrhit); renderCalcOutputs(); });
+              });
+            }
+
+            const goalComp = monthsToGoal(state.goalAmount, cm, cr, csu);
+            const goalCash = monthsToGoal(state.goalAmount, cm, 0, csu);
+            const savedMo = goalComp !== null && goalCash !== null ? Math.max(0, goalCash - goalComp) : 0;
+            const goalResult = document.getElementById("calcGoalResult");
+            if (goalResult) {
+              goalResult.innerHTML = `<p style="font-size:12px;color:var(--muted);">Saving <span class="mono" style="color:var(--text);">${formatINR(cm)}/mo</span> at <span class="mono c-gold">${cr}%</span> hits <span class="mono" style="color:var(--text);">${formatINR(state.goalAmount)}</span> in:</p>
+                <p class="mono c-emerald" style="font-size:24px;font-weight:700;margin-top:6px;">${fmtDuration(goalComp)}</p>
+                <p style="font-size:12px;color:var(--muted);margin-top:6px;">${savedMo > 0 ? "Compounding gets you there " + fmtDuration(savedMo) + " faster than keeping cash at 0%." : "Keeping cash at 0% takes " + fmtDuration(goalCash) + "."}</p>`;
+            }
+
+            const mTable = document.getElementById("calcMilestoneBody");
+            if (mTable) {
+              mTable.innerHTML = [1, 3, 5, 10, 15, 20].map((yr) => {
+                const p = series[yr];
+                const hi = yr === 5 || yr === 10 || yr === 20;
+                return `<tr class="data-row ${state.selectedYear === yr ? "selected" : ""}" data-yrpick="${yr}">
+                  <td style="font-weight:${hi ? 600 : 400};color:${hi ? "var(--text)" : "#b7c4bf"};">${yr} ${yr === 1 ? "Year" : "Years"}</td>
+                  <td class="num-right mono c-soft">${formatINR(p.invested)}</td>
+                  <td class="num-right mono c-emerald">+${formatINR(p.gained)}</td>
+                  <td class="num-right mono" style="font-weight:600;color:${yr === 20 ? "var(--gold-soft)" : "var(--text)"};">${formatINR(p.total)}</td>
+                </tr>`;
+              }).join("");
+              mTable.querySelectorAll("[data-yrpick]").forEach((el) => {
+                el.addEventListener("click", () => { state.selectedYear = Number(el.dataset.yrpick); renderCalcOutputs(); });
+              });
+            }
+
+            const mSub = document.getElementById("calcMilestoneMeta");
+            if (mSub) mSub.textContent = formatINR(cm) + "/mo · " + cr + "% p.a." + (csu > 0 ? " · +" + csu + "%/yr" : "");
+          }
+
+          root.innerHTML = `<div class="tab-panel">
+            <div class="intro-row">
+              <div>
+                <p class="kicker gold">Goal &amp; Compounding Calculator · 5 / 10 / 20 Year View</p>
+                <h1 id="calcHeadline" class="page-title"></h1>
+                <p class="page-sub">Just <span id="calcDailyCost" class="mono" style="color:var(--text);"></span> — less than a canteen snack — compounds into serious wealth when you start early.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="resetCalcBtn">${ICONS.reset}Reset to ₹500/mo</button>
+            </div>
+
+            <section id="calcHorizons" class="grid-3" aria-label="5, 10, and 20 year projections"></section>
+
+            <div class="grid-12">
+              <section class="card col-4" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                  <div class="input-row">
+                    <div class="input-meta">
+                      <label for="calcMonthly" class="input-label">Monthly Saving</label>
+                      <div class="rupee-wrap">
+                        <span class="rupee-prefix">₹</span>
+                        <input id="calcMonthly" class="num-input emerald" type="number" inputmode="numeric" min="100" max="50000" value="${m === 0 ? "" : m}" placeholder="500"/>
+                      </div>
+                    </div>
+                    <input class="mw-slider" id="calcMonthlyRange" type="range" min="100" max="10000" step="100" value="${Math.min(Math.max(m, 100), 10000)}" aria-label="Monthly saving slider"/>
+                    <div class="grid-4-fixed">
+                      ${[500, 1000, 2000, 5000].map((a) => `<button type="button" class="chip mono ${m === a ? "active-emerald" : ""}" style="padding:4px 6px;" data-mpreset="${a}">₹${a.toLocaleString("en-IN")}</button>`).join("")}
+                    </div>
+                  </div>
+
+                  <div class="divider-top input-row" style="margin-top:0;">
+                    <div class="input-meta">
+                      <label for="calcRateRange" class="input-label">Expected Return (p.a.)</label>
+                      <span id="calcRateValue" class="mono c-gold" style="font-size:14px;font-weight:600;">${r.toFixed(1)}%</span>
+                    </div>
+                    <input class="mw-slider mw-slider-gold" id="calcRateRange" type="range" min="1" max="18" step="0.5" value="${r}"/>
+                    <div class="grid-2-fixed">
+                      ${[
+                        { l: "Savings A/c", v: 3.5 },
+                        { l: "Bank RD / FD", v: 7 },
+                        { l: "Index SIP", v: 12 },
+                        { l: "High Growth", v: 15 },
+                      ].map((p) => `<button type="button" class="chip ${r === p.v ? "active-gold" : ""}" data-rpreset="${p.v}">${p.l} <span class="mono" style="opacity:.8;">${p.v}%</span></button>`).join("")}
+                    </div>
+                  </div>
+
+                  <div class="divider-top input-row" style="margin-top:0;">
+                    <div class="input-meta">
+                      <label for="calcStepRange" class="input-label">Yearly Top-Up</label>
+                      <span id="calcStepValue" class="mono c-soft" style="font-size:14px;font-weight:600;">+${su}% / yr</span>
+                    </div>
+                    <input class="mw-slider mw-slider-slate" id="calcStepRange" type="range" min="0" max="15" step="1" value="${su}"/>
+                    <p style="font-size:12px;color:var(--muted-2);">Bump your monthly saving each year as your allowance or stipend grows.</p>
+                  </div>
+                </div>
+                <p style="font-size:11px;line-height:1.5;color:#84948e;border-top:1px solid var(--border-soft);padding-top:14px;">Illustrative compounding math for student learning. Real bank FDs are fixed; market index funds fluctuate year to year.</p>
+              </section>
+
+              <section id="calcChartCard" class="card col-8" style="display:flex;flex-direction:column;gap:16px;"></section>
+            </div>
+
+            <div class="grid-12">
+              <section class="card col-5">
+                <div class="card-head">
+                  <h2 class="card-title">${ICONS.target}<span>Student Dream Goal Checker</span></h2>
+                </div>
+                <div class="chip-group" style="margin-top:16px;">
+                  ${[
+                    { l: "Earbuds", a: 3000 },
+                    { l: "Phone", a: 25000 },
+                    { l: "Goa / Trip", a: 40000 },
+                    { l: "Laptop", a: 65000 },
+                    { l: "First Bike", a: 120000 },
+                  ].map((g) => `<button type="button" class="chip ${state.goalAmount === g.a ? "active-emerald" : ""}" data-gpreset="${g.a}">${g.l} · ${formatCompactINR(g.a)}</button>`).join("")}
+                </div>
+                <div class="input-meta" style="margin-top:16px;">
+                  <label for="goalInput" style="font-size:12px;color:var(--muted);">Or enter custom goal amount</label>
+                  <div class="rupee-wrap">
+                    <span class="rupee-prefix">₹</span>
+                    <input id="goalInput" class="num-input" style="width:126px;" type="number" inputmode="numeric" value="${state.goalAmount === 0 ? "" : state.goalAmount}" placeholder="65000"/>
+                  </div>
+                </div>
+                <div id="calcGoalResult" class="card-sub" style="margin-top:18px;"></div>
+              </section>
+
+              <section class="card col-7">
+                <div class="card-head">
+                  <h2 class="card-title">Milestone Breakdown</h2>
+                  <span id="calcMilestoneMeta" class="tabular c-muted" style="font-size:12px;"></span>
+                </div>
+                <div class="table-wrap">
+                  <table class="mw-table">
+                    <thead>
+                      <tr>
+                        <th>Horizon</th>
+                        <th class="num-right">Total Saved</th>
+                        <th class="num-right">Growth Earned</th>
+                        <th class="num-right">Final Value</th>
+                      </tr>
+                    </thead>
+                    <tbody id="calcMilestoneBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>`;
+
+          renderCalcOutputs();
+
+          document.getElementById("resetCalcBtn").addEventListener("click", () => {
+            state.monthlySaving = 500; state.annualRate = 12; state.stepUp = 0; state.goalAmount = 65000; state.selectedYear = null;
+            persist(); render();
+          });
+          document.getElementById("calcMonthly").addEventListener("input", (e) => {
+            const val = Math.max(0, Math.round(Number(e.target.value) || 0));
+            state.monthlySaving = val;
+            document.getElementById("calcMonthlyRange").value = String(Math.min(Math.max(val, 100), 10000));
+            persist(); renderCalcOutputs();
+          });
+          document.getElementById("calcMonthlyRange").addEventListener("input", (e) => {
+            const val = Number(e.target.value);
+            state.monthlySaving = val;
+            document.getElementById("calcMonthly").value = val === 0 ? "" : String(val);
+            persist(); renderCalcOutputs();
+          });
+          root.querySelectorAll("[data-mpreset]").forEach((el) => {
+            el.addEventListener("click", () => { state.monthlySaving = Number(el.dataset.mpreset); persist(); render(); });
+          });
+          document.getElementById("calcRateRange").addEventListener("input", (e) => {
+            state.annualRate = Number(e.target.value);
+            renderCalcOutputs();
+          });
+          root.querySelectorAll("[data-rpreset]").forEach((el) => {
+            el.addEventListener("click", () => { state.annualRate = Number(el.dataset.rpreset); render(); });
+          });
+          document.getElementById("calcStepRange").addEventListener("input", (e) => {
+            state.stepUp = Number(e.target.value);
+            renderCalcOutputs();
+          });
+          root.querySelectorAll("[data-gpreset]").forEach((el) => {
+            el.addEventListener("click", () => { state.goalAmount = Number(el.dataset.gpreset); render(); });
+          });
+          document.getElementById("goalInput").addEventListener("input", (e) => {
+            state.goalAmount = Math.max(0, Math.round(Number(e.target.value) || 0));
+            renderCalcOutputs();
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // Render: Tab 3 — Scam & Finance Quiz
+        // ------------------------------------------------------------------
+        function renderQuiz() {
+          const score = state.quizAnswers.reduce((acc, ans, i) => acc + (ans === QUIZ_QUESTIONS[i].correct ? 1 : 0), 0);
+
+          if (state.quizFinished) {
+            const badge = score >= 5 ? QUIZ_BADGES.master : score >= 3 ? QUIZ_BADGES.shield : QUIZ_BADGES.learner;
+            const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+            const cls = badge.id === "master" ? "gold" : badge.id === "shield" ? "emerald" : "";
+            const color = badge.id === "master" ? "var(--gold-soft)" : badge.id === "shield" ? "var(--emerald-soft)" : "var(--muted)";
+
+            root.innerHTML = `<div class="tab-panel">
+              <section class="card" style="padding:28px;">
+                <div class="badge-result-grid" style="display:grid;grid-template-columns:1fr;align-items:center;gap:28px;text-align:center;">
+                  <div class="badge-frame ${cls}">${badgeSvg(badge.id, 152)}</div>
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    <p style="font-size:12px;font-weight:600;color:${color};">Badge Unlocked · ${badge.tierLabel}</p>
+                    <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.02em;">${badge.title}</h1>
+                    <p style="font-size:15px;line-height:1.55;color:#a7b6b0;max-width:560px;">${badge.desc}</p>
+                    <div class="badge-result-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;">
+                      <div><span style="display:block;font-size:12px;color:var(--muted-2);">Final Score</span><span class="mono" style="font-size:24px;font-weight:700;color:${badge.id === "master" ? "var(--gold-soft)" : "var(--emerald-tint)"};">${score} / 5</span></div>
+                      <div><span style="display:block;font-size:12px;color:var(--muted-2);">Accuracy</span><span class="mono" style="font-size:24px;font-weight:700;">${pct}%</span></div>
+                      <div><span style="display:block;font-size:12px;color:var(--muted-2);">Personal Best</span><span class="mono c-soft" style="font-size:24px;font-weight:700;">${Math.max(state.bestScore || 0, score)} / 5</span></div>
+                    </div>
+                    <div class="badge-result-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+                      <button type="button" class="btn-emerald" id="retakeQuizBtn">${ICONS.reset}Retake Quiz</button>
+                      <button type="button" class="btn-ghost" data-jump="mentor">Try AI Money Mentor</button>
+                      <button type="button" class="btn-ghost" data-jump="calculator">Open Calculator</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section style="display:flex;flex-direction:column;gap:14px;">
+                <h2 style="font-size:18px;font-weight:600;">Answer Review &amp; Key Rules</h2>
+                <div class="card" style="padding:0;overflow:hidden;">
+                  ${QUIZ_QUESTIONS.map((q, i) => {
+                    const right = state.quizAnswers[i] === q.correct;
+                    return `<article style="padding:18px 20px;border-bottom:1px solid var(--border-soft);display:flex;flex-direction:column;gap:6px;">
+                      <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;">
+                        <span class="c-gold" style="font-weight:600;">Q${i + 1} · ${q.topic}</span>
+                        <span style="display:inline-flex;align-items:center;gap:5px;font-weight:600;color:${right ? "#34d399" : "#f87171"};">${right ? ICONS.check + " Correct" : ICONS.cross + " Missed"}</span>
+                      </div>
+                      <p style="font-size:14px;font-weight:600;color:var(--text);">${q.q}</p>
+                      <p style="font-size:12.5px;color:var(--emerald-tint);">Correct answer: <span class="c-soft">${q.options[q.correct]}</span></p>
+                      <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">${q.takeaway}</p>
+                    </article>`;
+                  }).join("")}
+                </div>
+              </section>
+
+              <section style="display:flex;flex-direction:column;gap:14px;">
+                <h2 style="font-size:16px;font-weight:600;">MoneyWise Badge Tiers</h2>
+                <div class="grid-3">
+                  ${["learner", "shield", "master"].map((k) => {
+                    const t = QUIZ_BADGES[k];
+                    const unlocked = t.id === badge.id;
+                    return `<div class="card" style="padding:14px;display:flex;align-items:center;gap:14px;border-color:${unlocked ? "rgba(16,185,129,0.45)" : "var(--border-soft)"};opacity:${unlocked ? 1 : 0.72};">
+                      <div style="flex-shrink:0;">${badgeSvg(t.id, 46)}</div>
+                      <div style="min-width:0;">
+                        <p style="font-size:14px;font-weight:600;">${t.title}</p>
+                        <p style="font-size:12px;color:var(--muted);">${t.tierLabel}${unlocked ? " · Earned" : ""}</p>
+                      </div>
+                    </div>`;
+                  }).join("")}
+                </div>
+              </section>
+            </div>`;
+
+            document.getElementById("retakeQuizBtn").addEventListener("click", () => {
+              state.quizAnswers = QUIZ_QUESTIONS.map(() => null);
+              state.quizIndex = 0;
+              state.quizFinished = false;
+              render();
+            });
+            root.querySelectorAll("[data-jump]").forEach((el) => {
+              el.addEventListener("click", () => setTab(el.dataset.jump));
+            });
+            return;
+          }
+
+          const q = QUIZ_QUESTIONS[state.quizIndex];
+          const sel = state.quizAnswers[state.quizIndex];
+          const answered = sel !== null;
+          const isRight = answered && sel === q.correct;
+          const prog = ((state.quizIndex + (answered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100;
+          const letters = ["A", "B", "C", "D"];
+
+          root.innerHTML = `<div class="tab-panel">
+            <div class="intro-row">
+              <div>
+                <p class="kicker">Scam &amp; Finance Quiz · 5 Real-World Scenarios</p>
+                <h1 class="page-title">Can you spot every UPI scam &amp; money trap?</h1>
+              </div>
+              <div class="tabular c-muted" style="display:flex;gap:16px;font-size:12px;">
+                <span>Score: <strong class="mono c-gold">${score}</strong> / 5</span>
+                ${state.bestScore !== null ? `<span>Best: <strong class="mono" style="color:var(--text);">${state.bestScore}</strong> / 5</span>` : ""}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;">
+                <span class="c-muted">Question ${state.quizIndex + 1} of 5</span>
+                <span class="c-gold" style="font-weight:600;">${q.topic}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${prog}%;"></div></div>
+            </div>
+
+            <section class="card quiz-card" style="padding:24px;">
+              <div style="display:flex;align-items:flex-start;gap:12px;">
+                <span style="margin-top:2px;flex-shrink:0;">${ICONS.shield}</span>
+                <h2 style="font-size:19px;font-weight:600;line-height:1.38;">${q.q}</h2>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:11px;margin-top:22px;">
+                ${q.options.map((opt, idx) => {
+                  let cls = "";
+                  if (answered) {
+                    if (idx === q.correct) cls = "correct";
+                    else if (idx === sel) cls = "wrong";
+                    else cls = "dim";
+                  }
+                  return `<button type="button" class="quiz-opt ${cls}" ${answered ? "disabled" : ""} data-qopt="${idx}">
+                    <span class="opt-key">${letters[idx]}</span>
+                    <span style="flex:1;">${opt}</span>
+                    ${answered && idx === q.correct ? `<span style="color:#34d399;flex-shrink:0;">${ICONS.check}</span>` : ""}
+                    ${answered && idx === sel && idx !== q.correct ? `<span style="color:#f87171;flex-shrink:0;">${ICONS.cross}</span>` : ""}
+                  </button>`;
+                }).join("")}
+              </div>
+
+              ${answered ? `
+                <div class="status-banner ${isRight ? "ok" : "caution"}" style="flex-direction:column;gap:14px;">
+                  <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <span style="color:${isRight ? "#34d399" : "#fbbf24"};margin-top:1px;flex-shrink:0;">${isRight ? ICONS.check : ICONS.cross}</span>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <strong style="font-size:14px;">${isRight ? "Correct! Smart move." : "Not quite — here is the safer rule."}</strong>
+                      <p style="font-size:13px;line-height:1.5;opacity:.92;">${q.explanation}</p>
+                      <p class="c-gold" style="font-size:12px;font-weight:600;margin-top:2px;">${q.takeaway}</p>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;width:100%;">
+                    <button type="button" class="btn-emerald" id="quizNextBtn">${state.quizIndex < 4 ? "Next Question" : "See My Score & Badge"} ${ICONS.arrow}</button>
+                  </div>
+                </div>
+              ` : `<p style="text-align:center;font-size:12px;color:#7f8e88;margin-top:18px;">Pick an option above (or press keys 1–4) to check your answer instantly.</p>`}
+            </section>
+          </div>`;
+
+          root.querySelectorAll("[data-qopt]").forEach((el) => {
+            el.addEventListener("click", () => {
+              if (state.quizAnswers[state.quizIndex] !== null) return;
+              state.quizAnswers[state.quizIndex] = Number(el.dataset.qopt);
+              render();
+            });
+          });
+          const nextBtn = document.getElementById("quizNextBtn");
+          if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+              if (state.quizIndex < 4) {
+                state.quizIndex += 1;
+              } else {
+                const finalScore = state.quizAnswers.reduce((a, ans, i) => a + (ans === QUIZ_QUESTIONS[i].correct ? 1 : 0), 0);
+                state.bestScore = state.bestScore === null ? finalScore : Math.max(state.bestScore, finalScore);
+                state.quizFinished = true;
+                persist();
+              }
+              render();
+            });
+          }
+        }
+
+        // ------------------------------------------------------------------
+        // Render: Tab 4 — AI Money Mentor
+        // ------------------------------------------------------------------
+        function renderMentor() {
+          const active = state.mentorId === "custom" && state.customScenario
+            ? state.customScenario
+            : MENTOR_SCENARIOS.find((s) => s.id === state.mentorId) || MENTOR_SCENARIOS[0];
+
+          const toneCfg = {
+            safe: { label: "Low Risk · Safe", color: "var(--emerald-tint)", marker: "#10B981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.35)", icon: ICONS.shield },
+            caution: { label: "Moderate · Caution", color: "var(--gold-soft)", marker: "#EAB308", bg: "rgba(234,179,8,0.1)", border: "rgba(234,179,8,0.35)", icon: ICONS.alert },
+            risky: { label: "High Risk · Danger", color: "var(--danger-soft)", marker: "#EF4444", bg: "rgba(239,68,68,0.1)", border: "rgba(239,68,68,0.35)", icon: ICONS.alert },
+          }[active.tone];
+
+          root.innerHTML = `<div class="tab-panel">
+            <div>
+              <p class="kicker">AI Money Mentor · Decision Breakdown</p>
+              <h1 class="page-title">Test a real-life money dilemma before you spend</h1>
+              <p class="page-sub">Pick a common student situation below—or type your own—for an instant step-by-step breakdown, Safe vs. Risky rating, and rupee-smart alternative.</p>
+            </div>
+
+            <div class="grid-12">
+              <section class="col-5" style="display:flex;flex-direction:column;gap:18px;">
+                <div class="card">
+                  <div class="card-head">
+                    <h2 class="card-title">${ICONS.compass}<span>Student Dilemmas</span></h2>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+                    ${MENTOR_SCENARIOS.map((s) => {
+                      const sel = state.mentorId === s.id;
+                      const tc = s.tone === "safe" ? "c-emerald" : s.tone === "caution" ? "c-gold" : "c-danger";
+                      const tl = s.tone === "safe" ? "Safe" : s.tone === "caution" ? "Caution" : "Risky";
+                      return `<button type="button" class="dilemma-btn ${sel ? "selected" : ""}" data-dilemma="${s.id}">
+                        <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;">
+                          <span class="c-muted" style="font-weight:500;">${s.category}</span>
+                          <span class="${tc}" style="font-weight:700;">${tl}</span>
+                        </div>
+                        <p style="font-size:14px;font-weight:${sel ? 600 : 500};color:${sel ? "var(--text)" : "var(--text-soft)"};margin-top:4px;line-height:1.35;">${s.shortTitle}</p>
+                      </button>`;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <form class="card" id="customMentorForm">
+                  <label for="customDilemmaInput" style="display:block;font-size:14px;font-weight:600;">Ask your own student dilemma</label>
+                  <p style="font-size:12px;color:var(--muted-2);margin-top:3px;">Instant smart check for EMI, UPI QR codes, splitting bills, flash sales, or saving.</p>
+                  <div style="display:flex;gap:8px;margin-top:12px;">
+                    <input id="customDilemmaInput" class="text-input" type="text" value="${escapeHtml(state.customDraft)}" placeholder="e.g., Buy ₹1,500 earbuds on sale or save?"/>
+                    <button type="submit" class="btn-emerald" style="min-height:42px;">${ICONS.send}Analyze</button>
+                  </div>
+                  ${state.customError ? `<p style="font-size:12px;color:#fcd34d;margin-top:8px;">${escapeHtml(state.customError)}</p>` : ""}
+                </form>
+              </section>
+
+              <section class="card col-7" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                  <div style="padding-bottom:18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;">
+                      <span class="c-muted" style="font-weight:500;">${escapeHtml(active.category)} · Instant Breakdown</span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:${toneCfg.color};">${toneCfg.icon}<span>${active.verdictLabel}</span></span>
+                    </div>
+                    <h2 style="font-size:21px;font-weight:700;line-height:1.3;">“${escapeHtml(active.prompt)}”</h2>
+                    <p style="font-size:14px;line-height:1.58;color:#b2c0ba;">${active.summary}</p>
+                  </div>
+
+                  <div class="card-sub">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;">
+                      <span style="font-weight:600;color:var(--text);">Safe / Risky Meter</span>
+                      <span class="mono" style="font-weight:600;color:${toneCfg.color};">${toneCfg.label} · ${active.riskScore}/100 Risk</span>
+                    </div>
+                    <div class="meter-track-wrap">
+                      <div class="meter-gradient"></div>
+                      <div class="meter-pin" style="left:${Math.min(97, Math.max(3, active.riskScore))}%;background:${toneCfg.marker};"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted-2);margin-top:6px;">
+                      <span>0 · Safe</span><span>50 · Caution</span><span>100 · Risky / Scam</span>
+                    </div>
+                  </div>
+
+                  <div class="grid-2-fixed">
+                    <div class="card-sub">
+                      <span style="display:block;font-size:12px;color:var(--muted-2);">${active.leftLabel}</span>
+                      <span class="mono" style="display:block;font-size:17px;font-weight:700;color:var(--text);margin-top:4px;">${active.leftValue}</span>
+                    </div>
+                    <div class="card-sub" style="background:#131f1a;border-color:rgba(16,185,129,0.28);">
+                      <span style="display:block;font-size:12px;color:rgba(110,231,183,0.9);">${active.rightLabel}</span>
+                      <span class="mono c-emerald" style="display:block;font-size:17px;font-weight:700;margin-top:4px;">${active.rightValue}</span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <h3 style="font-size:14px;font-weight:600;">Step-by-Step Breakdown</h3>
+                    <ol class="step-list">
+                      ${active.steps.map((st, idx) => `<li class="step-item">
+                        <span class="step-num">${idx + 1}</span>
+                        <div style="flex:1;min-width:0;">
+                          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+                            <p style="font-size:14px;font-weight:600;color:var(--text);">${st.title}</p>
+                            ${st.metric ? `<span class="mono c-emerald" style="font-size:12px;">${st.metric}</span>` : ""}
+                          </div>
+                          <p style="font-size:13px;line-height:1.52;color:#9fb0a9;margin-top:4px;">${st.detail}</p>
+                        </div>
+                      </li>`).join("")}
+                    </ol>
+                  </div>
+
+                  <div style="padding:15px 16px;border-radius:12px;background:${toneCfg.bg};border:1px solid ${toneCfg.border};display:flex;align-items:flex-start;gap:10px;">
+                    <span style="color:${toneCfg.color};margin-top:1px;flex-shrink:0;">${ICONS.check}</span>
+                    <div>
+                      <p style="font-size:12px;font-weight:700;color:${toneCfg.color};">Smarter Next Move</p>
+                      <p style="font-size:13.5px;line-height:1.5;color:#e9efec;margin-top:4px;">${active.alternative}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:14px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <button type="button" class="btn-ghost" data-jump="budgeter">Check in Budgeter ${ICONS.arrow}</button>
+                    <button type="button" class="btn-ghost" data-jump="calculator">Simulate in Calculator ${ICONS.arrow}</button>
+                    <button type="button" class="btn-ghost" data-jump="quiz">Test Scam Quiz ${ICONS.arrow}</button>
+                  </div>
+                  <div class="disclaimer-box">
+                    <span style="flex-shrink:0;margin-top:2px;">${ICONS.info}</span>
+                    <span><strong style="color:#b7c4bf;">Educational purposes only:</strong> MoneyWise AI provides general financial literacy guidance for students, not personalized investment, legal, or tax advice. Always discuss real money decisions with a parent or trusted adult.</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>`;
+
+          root.querySelectorAll("[data-dilemma]").forEach((el) => {
+            el.addEventListener("click", () => {
+              state.mentorId = el.dataset.dilemma;
+              state.customError = "";
+              render();
+            });
+          });
+          root.querySelectorAll("[data-jump]").forEach((el) => {
+            el.addEventListener("click", () => setTab(el.dataset.jump));
+          });
+          document.getElementById("customDilemmaInput").addEventListener("input", (e) => {
+            state.customDraft = e.target.value;
+            state.customError = "";
+          });
+          document.getElementById("customMentorForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const txt = state.customDraft.trim();
+            if (txt.length < 6) {
+              state.customError = 'Enter a short dilemma (e.g., "Should I buy a ₹2,000 watch on sale?").';
+              render();
+              return;
+            }
+            state.customScenario = analyzeCustomDilemma(txt);
+            state.mentorId = "custom";
+            state.customError = "";
+            render();
+          });
+        }
+
+        // ------------------------------------------------------------------
+        // Main Render Router + Global Events
+        // ------------------------------------------------------------------
+        function render() {
+          updateNavChrome();
+          if (state.tab === "budgeter") renderBudgeter();
+          else if (state.tab === "calculator") renderCalculator();
+          else if (state.tab === "quiz") renderQuiz();
+          else renderMentor();
+        }
+
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab")));
+        });
+        document.getElementById("brandHomeBtn").addEventListener("click", () => setTab("budgeter"));
+        document.getElementById("headerCtaBtn").addEventListener("click", () => {
+          setTab(state.tab === "mentor" ? "quiz" : "mentor");
+        });
+
+        // Keyboard shortcuts for active quiz
+        window.addEventListener("keydown", (e) => {
+          if (state.tab !== "quiz" || state.quizFinished) return;
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+          const answered = state.quizAnswers[state.quizIndex] !== null;
+          if (!answered && ["1", "2", "3", "4"].includes(e.key)) {
+            state.quizAnswers[state.quizIndex] = Number(e.key) - 1;
+            render();
+          } else if (answered && e.key === "Enter") {
+            const btn = document.getElementById("quizNextBtn");
+            if (btn) btn.click();
+          }
+        });
+
+        // One-tap download of clean standalone index.html for Netlify Drop / Tiiny.host
+        function downloadSelfHtml() {
+          function triggerBlob(htmlText) {
+            const blob = new Blob([htmlText], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            fetch(window.location.href, { cache: "no-store" })
+              .then((r) => (r.ok ? r.text() : Promise.reject(new Error("fetch failed"))))
+              .then((raw) => triggerBlob(raw))
+              .catch(() => triggerBlob("<!doctype html>\n" + document.documentElement.outerHTML));
+          } else {
+            triggerBlob("<!doctype html>\n" + document.documentElement.outerHTML);
+          }
+        }
+        document.getElementById("downloadHtmlDesktop").addEventListener("click", downloadSelfHtml);
+        document.getElementById("downloadHtmlMobile").addEventListener("click", downloadSelfHtml);
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0B0F0E;
+  --color-surface: #121816;
+  --color-surface-elevated: #18201D;
+  --color-emerald-accent: #10B981;
+  --color-gold-accent: #EAB308;
+  --color-gold-soft: #F5C451;
+}
+
+@layer base {
+  html {
+    background-color: #0B0F0E;
+    color: #F2F6F4;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Custom accessible fintech range sliders */
+input[type="range"].mw-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].mw-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #10B981;
+  border: 3px solid #0B0F0E;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].mw-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #34D399;
+}
+
+input[type="range"].mw-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.45);
+}
+
+input[type="range"].mw-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #10B981;
+  border: 3px solid #0B0F0E;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type="range"].mw-slider-gold::-webkit-slider-thumb {
+  background: #EAB308;
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+}
+
+input[type="range"].mw-slider-gold::-webkit-slider-thumb:hover {
+  background: #F5C451;
+}
+
+input[type="range"].mw-slider-gold:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.45);
+}
+
+input[type="range"].mw-slider-gold::-moz-range-thumb {
+  background: #EAB308;
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.7);
+}
+
+input[type="range"].mw-slider-slate::-webkit-slider-thumb {
+  background: #94A39D;
+  box-shadow: 0 0 0 1px rgba(148, 163, 157, 0.6);
+}
+
+input[type="range"].mw-slider-slate::-moz-range-thumb {
+  background: #94A39D;
+  box-shadow: 0 0 0 1px rgba(148, 163, 157, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-enter {
+  animation: tabEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}

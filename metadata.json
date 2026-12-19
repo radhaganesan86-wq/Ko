@@ -1,0 +1,6 @@
+{
+  "name": "MoneyWise AI",
+  "description": "A sleek, mobile-friendly financial literacy app for Indian teenagers and students featuring a pocket money budgeter, compounding calculator, and UPI scam & finance quiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
